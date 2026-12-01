@@ -214,8 +214,8 @@ public class GridPlacementNEW : MonoBehaviour
 
         ghost.transform.SetPositionAndRotation(currentPosition, Quaternion.Euler(0f, quarterTurns * 90f, 0f));
 
-        bool affordable = resources == null || resources.CanAfford(selected.cost);
-        bool free = grid.CanBuild(currentCells);
+        bool affordable = resources == null || resources.CanAfford(WildCardManager.BuildCost(selected));
+        bool free = grid.CanBuild(currentCells) && !WildCardManager.ConstructionBlocked; // Public Pressure wild card.
         currentCellValid = free && affordable;
         SetGhostColor(currentCellValid ? validColor : invalidColor);
     }
@@ -290,8 +290,14 @@ public class GridPlacementNEW : MonoBehaviour
         if (!force && !grid.CanBuild(cells))
             return null;
 
-        if (chargeResources && resources != null && !resources.TrySpend(definition.cost))
+        if (chargeResources && WildCardManager.ConstructionBlocked)
             return null;
+
+        if (chargeResources && resources != null && !resources.TrySpend(WildCardManager.BuildCost(definition)))
+            return null;
+
+        if (chargeResources)
+            WildCardManager.NotifyBuildingPlaced();
 
         Vector3 first = CellToWorld(cells[0]);
         Vector3 last = CellToWorld(cells[cells.Count - 1]);
@@ -368,7 +374,7 @@ public class GridPlacementNEW : MonoBehaviour
 
         if (placed == null) return;
 
-        bool canAffordAnother = resources == null || resources.CanAfford(selected.cost);
+        bool canAffordAnother = resources == null || resources.CanAfford(WildCardManager.BuildCost(selected));
         if (!keepPlacingAfterBuild || !canAffordAnother) StopPlacing(true);
     }
 

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e8623542e6246f684f6f0117753212a, type: 3}
+  m_Name: WildCardDeck
+  m_EditorClassIdentifier: 
+  cards:
+  - {fileID: 11400000, guid: c237b1b7332647cabaaec0bee3081b62, type: 2}
+  - {fileID: 11400000, guid: 87e3dedba6cc4b618af5e7557dae57c6, type: 2}
+  - {fileID: 11400000, guid: b594c0a618fe4e86b75ede2c1ef0e399, type: 2}
+  - {fileID: 11400000, guid: 80882b1066ec482489dabe54e35bd10c, type: 2}
+  - {fileID: 11400000, guid: 01482bbcd438499a8eb42defd106d049, type: 2}
+  - {fileID: 11400000, guid: cdfd978450374654ba590d802a66da61, type: 2}
+  - {fileID: 11400000, guid: 8f46cb52be964c8c939e6c94bc1360c5, type: 2}
+  - {fileID: 11400000, guid: 53c754f519a44c099fd5bb07b495f0f2, type: 2}
+  - {fileID: 11400000, guid: 7afdc97e1e114e05b7b8bc0f99810cfe, type: 2}
+  - {fileID: 11400000, guid: abe18dd749594d51bcad90f1b93195de, type: 2}
+  - {fileID: 11400000, guid: 8f5dd9eef19d44e2a912e3bfa037e56a, type: 2}
+  - {fileID: 11400000, guid: 32fd758d1e254190981741d9dddfca03, type: 2}

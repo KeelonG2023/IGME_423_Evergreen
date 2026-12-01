@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b057514e1a3d41748a3b61c0a425de87, type: 3}
+  m_Name: GreenSubsidy
+  m_EditorClassIdentifier: 
+  displayName: Green Subsidy
+  category: 1
+  icon: {fileID: 0}
+  description: 'A sustainability program helps fund upgrades.'
+  effectText: 'Your next upgrade costs $250 less.'
+  instantChange:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0
+  temporaryYearlyChange:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0
+  temporaryYears: 1
+  special: 3
+  specialAmount: 250
+  specialYears: 1
+  reviewThreshold: 2
+  reviewFailChange:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0

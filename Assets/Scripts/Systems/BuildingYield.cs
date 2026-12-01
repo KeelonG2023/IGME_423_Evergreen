@@ -57,6 +57,9 @@ namespace Evergreen.Systems
 
         SimulationClock clock;
 
+        // Ticks left during which this building produces nothing (Wild Card: Flooding).
+        int suppressedTicks;
+
         // ---------- Read-only info (definition wins over the fallback fields) ----------
 
         public BuildingDefinition Definition => definition;
@@ -82,6 +85,15 @@ namespace Evergreen.Systems
         /// <summary>True once the lifespan has run out. Expired buildings yield nothing.</summary>
         public bool IsExpired { get; private set; }
 
+        /// <summary>True while a temporary shutdown (e.g. the Flooding wild card) stops this building producing.</summary>
+        public bool IsSuppressed => suppressedTicks > 0;
+
+        /// <summary>Ticks left in the current shutdown, 0 if none.</summary>
+        public int SuppressedTicksRemaining => suppressedTicks;
+
+        /// <summary>Stops this building producing for this many ticks. Doesn't shorten a longer shutdown already running.</summary>
+        public void Suppress(int ticks) => suppressedTicks = Mathf.Max(suppressedTicks, ticks);
+
         /// <summary>Yield before upgrades (ignores expiry).</summary>
         public ResourceYield BaseYearlyYield => definition != null ? definition.yearlyYield : yearlyYield;
 
@@ -102,7 +114,7 @@ namespace Evergreen.Systems
         {
             get
             {
-                if (IsExpired) return ResourceYield.Zero;
+                if (IsExpired || IsSuppressed) return ResourceYield.Zero;
                 return producing? BaseYearlyYield + UpgradeBonus : ResourceYield.Zero;
             }
             // Setting a custom yield detaches the definition so the custom value is actually used.
@@ -158,11 +170,22 @@ namespace Evergreen.Systems
         public bool TryInstall(BuildingUpgrade upgrade, ResourceManager resources)
         {
             if (!CanInstall(upgrade)) return false;
-            if (resources != null && !resources.TrySpend(upgrade.cost)) return false;
+            if (resources != null && !resources.TrySpend(WildCardManager.UpgradeCost(upgrade))) return false;
 
             installedUpgrades.Add(upgrade);
+            WildCardManager.NotifyUpgradeInstalled();
             UpgradesChanged?.Invoke(this);
             return true;
+        }
+
+        /// <summary>Removes the most recently installed upgrade (no refund) and returns it, or null if there were none. Used by damage wild cards.</summary>
+        public BuildingUpgrade RemoveLastUpgrade()
+        {
+            if (installedUpgrades.Count == 0) return null;
+            BuildingUpgrade removed = installedUpgrades[installedUpgrades.Count - 1];
+            installedUpgrades.RemoveAt(installedUpgrades.Count - 1);
+            UpgradesChanged?.Invoke(this);
+            return removed;
         }
 
         // ---------- Unity lifecycle ----------
@@ -192,6 +215,8 @@ namespace Evergreen.Systems
 
         void OnTick(SimulationClock tickingClock)
         {
+            if (suppressedTicks > 0 && isActiveAndEnabled) suppressedTicks--;
+
             bool livesForever = LifespanYears <= 0;
             if (IsExpired || !isActiveAndEnabled || livesForever)
                 return;
