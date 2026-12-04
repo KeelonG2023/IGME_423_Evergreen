@@ -56,12 +56,12 @@ public class AuditWarningScreen : MonoBehaviour
 
     public void hidePanel()
     {
-
+        //root.GetComponent<Renderer>().enabled = false;
     }
 
     public void showPanel()
     {
-
+        //root.GetComponent<Renderer>().enabled = true;
     }
 
 

@@ -7,7 +7,8 @@ public class AuditScreen : MonoBehaviour
 {
     public SimulationClock clock;
     public ResourceManager manager;
-    //public GameObject panel;
+    public CanvasGroup loc;
+
 
     private bool enable = false;
     private bool moneyFail;
@@ -36,8 +37,6 @@ public class AuditScreen : MonoBehaviour
 
     void Start()
     {
-        hidePanel();
-
         if(closeScreen != null)
         {
             closeScreen.gameObject.SetActive(true);
@@ -50,6 +49,7 @@ public class AuditScreen : MonoBehaviour
             root.SetActive(true);
         }
 
+        hide();
     }
 
     void Awake()
@@ -62,20 +62,21 @@ public class AuditScreen : MonoBehaviour
     public void ClosedAuditScreen()
     {
         //Debug.Log("Hiding panel"); // For debugging
-        hidePanel();
+        hide();
         clock.Resume();
     }
 
-    public void hidePanel()
+    public void hide()
     {
-        //panel.GetComponent<CanvasGroup>().alpha = 0f;
-        //panel.GetComponent<CanvasGroup>().interactable = false;
+        //root.GetComponent<Renderer>().enabled = false;
+        loc.alpha = 0f;
+        loc.interactable = false;
+        loc.enabled = false;
     }
 
-    public void showPanel()
+    public void show()
     {
-        //panel.GetComponent<CanvasGroup>().alpha = 1f;
-        //panel.GetComponent<CanvasGroup>().interactable = true;
+        //root.GetComponent<Renderer>().enabled = true;
     }
 
     public void Audited()
@@ -83,7 +84,7 @@ public class AuditScreen : MonoBehaviour
         //Debug.Log("Auditted method is triggered");
         enable = false;
         
-        showPanel();
+        show();
 
         subtitleText.text = "This is audit " + numOfAudit;
         chancesRemaining.text = "Chances remaining " + numOfChances;
@@ -120,16 +121,16 @@ public class AuditScreen : MonoBehaviour
 
     void Update()
     {
-        if (clock.CurrentYear == 4 || clock.CurrentYear == 9 || clock.CurrentYear == 14)
-        {
-            enable = true;
-        }
+        //if (clock.CurrentYear == 4 || clock.CurrentYear == 9 || clock.CurrentYear == 14)
+        //{
+        //    enable = true;
+        //}
 
-        if (enable == true && (clock.CurrentYear == 5 || clock.CurrentYear == 10 || clock.CurrentYear == 15) )
-        {
-            Debug.Log("Passed first check");
-            clock.Pause();
-            Audited();
-        }
+        //if (enable == true && (clock.CurrentYear == 5 || clock.CurrentYear == 10 || clock.CurrentYear == 15) )
+        //{
+        //    Debug.Log("Passed first check");
+        //    clock.Pause();
+        //    Audited();
+        //}
     }
 }

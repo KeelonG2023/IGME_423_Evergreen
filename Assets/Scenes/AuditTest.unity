@@ -360,7 +360,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 239107242}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!1 &300982573
 GameObject:
   m_ObjectHideFlags: 0
@@ -530,7 +530,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 300982573}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!1 &468918632
 GameObject:
   m_ObjectHideFlags: 0
@@ -674,7 +674,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 468918632}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!1 &515450407
 GameObject:
   m_ObjectHideFlags: 0
@@ -1237,7 +1237,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 851910628}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!1 &852006002
 GameObject:
   m_ObjectHideFlags: 0
@@ -1799,7 +1799,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1090769516}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!224 &1090769519
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2047,7 +2047,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1277919853}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!1 &1299691540
 GameObject:
   m_ObjectHideFlags: 0
@@ -3462,6 +3462,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3360387887985621965, guid: a7eeaa91b8aa5594aa2de08dff6a86cd, type: 3}
+      propertyPath: clock
+      value: 
+      objectReference: {fileID: 669098523}
     - target: {fileID: 3360387887985621965, guid: a7eeaa91b8aa5594aa2de08dff6a86cd, type: 3}
       propertyPath: reasonIcon
       value: 
@@ -5965,7 +5969,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1461252396}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!1 &1560418940
 GameObject:
   m_ObjectHideFlags: 0
@@ -6206,6 +6210,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1818261510}
   - component: {fileID: 1818261511}
+  - component: {fileID: 1818261512}
+  - component: {fileID: 1818261513}
   m_Layer: 0
   m_Name: Audit
   m_TagString: Untagged
@@ -6247,6 +6253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clock: {fileID: 669098523}
   manager: {fileID: 669098524}
+  loc: {fileID: 1818261512}
   root: {fileID: 1725063940}
   titleText: {fileID: 851910630}
   subtitleText: {fileID: 1277919855}
@@ -6257,6 +6264,32 @@ MonoBehaviour:
   moneyFullAt: 10000
   ecoFullAt: 100
   closeScreen: {fileID: 300982575}
+--- !u!225 &1818261512
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818261509}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &1818261513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818261509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 476c3deac9459b64dad831b1cf7f4d1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clock: {fileID: 669098523}
+  loc: {fileID: 1818261512}
 --- !u!1 &1844335523
 GameObject:
   m_ObjectHideFlags: 0
@@ -6447,6 +6480,7 @@ GameObject:
   - component: {fileID: 1930529658}
   - component: {fileID: 1930529657}
   - component: {fileID: 1930529656}
+  - component: {fileID: 1930529661}
   m_Layer: 0
   m_Name: Card
   m_TagString: Untagged
@@ -6569,6 +6603,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1930529654}
   m_CullTransparentMesh: 1
+--- !u!225 &1930529661
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1930529654}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1954843316
 GameObject:
   m_ObjectHideFlags: 0
@@ -6817,9 +6863,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clock: {fileID: 0}
   root: {fileID: 0}
-  titleText: {fileID: 0}
-  subtitleText: {fileID: 0}
-  closeScreen: {fileID: 0}
+  titleText: {fileID: 515450409}
+  subtitleText: {fileID: 1954843318}
+  closeScreen: {fileID: 1299691542}
 --- !u!1 &1967148450
 GameObject:
   m_ObjectHideFlags: 0
@@ -7095,6 +7141,7 @@ GameObject:
   - component: {fileID: 1987755856}
   - component: {fileID: 1987755855}
   - component: {fileID: 1987755854}
+  - component: {fileID: 1987755859}
   m_Layer: 0
   m_Name: Card
   m_TagString: Untagged
@@ -7219,7 +7266,19 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1987755852}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
+--- !u!225 &1987755859
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987755852}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
