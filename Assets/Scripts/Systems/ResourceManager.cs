@@ -195,6 +195,18 @@ namespace Evergreen.Systems
             if (reason == GameOverReason.None)
                 return;
 
+            EndGame(reason);
+        }
+
+        /// <summary>Ends the game because the city ran out of audit chances. Called by AuditScreen.</summary>
+        public void FailAudit()
+        {
+            if (!IsGameOver)
+                EndGame(GameOverReason.FailedAudit);
+        }
+
+        void EndGame(GameOverReason reason)
+        {
             // Don't show negative numbers on the game-over screen.
             Money = Mathf.Max(0f, Money);
             Eco = Mathf.Max(0f, Eco);

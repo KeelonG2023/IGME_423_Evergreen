@@ -84,6 +84,8 @@ namespace Evergreen.Systems
         None = 0,
         Bankrupt = 1 << 0,
         EcoCollapse = 1 << 1,
-        Depopulated = 1 << 2
+        Depopulated = 1 << 2,
+        /// <summary>Failed too many city audits (see AuditScreen).</summary>
+        FailedAudit = 1 << 3
     }
 }
