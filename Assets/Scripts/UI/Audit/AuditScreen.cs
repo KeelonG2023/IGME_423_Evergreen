@@ -5,16 +5,16 @@ using UnityEngine.UI;
 
 public class AuditScreen : MonoBehaviour
 {
-    public SimulationClock clock;
-    public ResourceManager manager;
-    public CanvasGroup loc;
+    public SimulationClock clock; // In game clock
+    public ResourceManager manager; // The resource manager of the current game
+    public CanvasGroup loc; // The canvas group that is going to hide or appear
 
 
-    private bool enable = false;
+    private bool enable = false; // This var stops the if statement in update from it constantly triggering
     private bool moneyFail;
     private bool ecoFail;
-    private int numOfChances = 2;
-    private int numOfAudit = 0;
+    private int numOfChances = 2; // Remaining chances left before game over
+    private int numOfAudit = 0; // Tracks the amount of audits that have been triggered
 
     // lines 13 to 28 is from GameOverScreen script
     [Tooltip("The panel that gets shown. Keep this component on an always-active object outside it.")]
@@ -37,6 +37,7 @@ public class AuditScreen : MonoBehaviour
 
     void Start()
     {
+
         if(closeScreen != null)
         {
             closeScreen.gameObject.SetActive(true);
@@ -49,7 +50,7 @@ public class AuditScreen : MonoBehaviour
             root.SetActive(true);
         }
 
-        hide();
+        hide(); // Hides the screen
     }
 
     void Awake()
@@ -59,52 +60,63 @@ public class AuditScreen : MonoBehaviour
         if (root == null) root = gameObject;
     }
 
+    // Method for the close button
     public void ClosedAuditScreen()
     {
         //Debug.Log("Hiding panel"); // For debugging
-        hide();
-        clock.Resume();
+        hide(); // Hides the screen
+        clock.Resume(); // Resumes time in the game
     }
 
+    // Hides the screeen
     public void hide()
     {
-        //root.GetComponent<Renderer>().enabled = false;
-        loc.alpha = 0f;
-        loc.interactable = false;
-        loc.enabled = false;
+        loc.alpha = 0f; // changes the alpha of the canvas group
+        loc.interactable = false; // Changes interactable of the canavas group
+        loc.enabled = false; // To prevent the if statement conditions from constantly being fufilled
     }
 
+    // Makes the screen appear
     public void show()
     {
-        //root.GetComponent<Renderer>().enabled = true;
+        loc.alpha = 1f; // changes the alpha of the canvas group
+        loc.interactable = true; // Changes interactable of the canavas group
+        loc.enabled = true; // To prevent the if statement conditions from constantly being fufilled
     }
 
+    // Setting up the audit screen with changing values
     public void Audited()
     {
         //Debug.Log("Auditted method is triggered");
-        enable = false;
+        //enable = false;
         
-        show();
+        show(); // Makes the screen appear
 
-        subtitleText.text = "This is audit " + numOfAudit;
-        chancesRemaining.text = "Chances remaining " + numOfChances;
+        subtitleText.text = "This is audit " + numOfAudit; // Changes the text in the subtitleText text box
+        chancesRemaining.text = "Chances remaining " + numOfChances; // Changes the text in the chancesRemaining text box
 
+        // Sees if the player passes or fail the audit check
         if (manager.Money >= 200 && manager.Eco >= 0)
         {
-            passOrFail.text = "You passed this audit";
-            moneyFail = false;
+            passOrFail.text = "You passed this audit"; // Changes the text in the passOrFail text box
+            moneyFail = false; 
             ecoFail = false;
-            FillMeterRows(moneyFail, ecoFail);
+            FillMeterRows(moneyFail, ecoFail); // Fills the meter
         }
         else
         {
-            passOrFail.text = "You failed this audit";
+            passOrFail.text = "You failed this audit"; // Changes the text in the passOrFail text box
 
-            numOfChances--;
+            numOfChances--; // Subtracting from the numOfChances
             moneyFail = true;
             ecoFail = true;
 
-            FillMeterRows(moneyFail, ecoFail);
+            FillMeterRows(moneyFail, ecoFail); // Fills the meter
+        }
+
+        if(numOfChances <= 0)
+        {
+            // game over line of code
         }
     }
 
@@ -121,16 +133,19 @@ public class AuditScreen : MonoBehaviour
 
     void Update()
     {
-        //if (clock.CurrentYear == 4 || clock.CurrentYear == 9 || clock.CurrentYear == 14)
-        //{
-        //    enable = true;
-        //}
+        // To reenable the enable var
+        if (clock.CurrentYear == 4 || clock.CurrentYear == 9 || clock.CurrentYear == 14)
+        {
+            enable = true;
+        }
 
-        //if (enable == true && (clock.CurrentYear == 5 || clock.CurrentYear == 10 || clock.CurrentYear == 15) )
-        //{
-        //    Debug.Log("Passed first check");
-        //    clock.Pause();
-        //    Audited();
-        //}
+        // Once the clock reachs the certain years and enable is set true then audit screen appears
+        if (enable == true && (clock.CurrentYear == 5 || clock.CurrentYear == 10 || clock.CurrentYear == 15))
+        {
+            numOfAudit++; // Increase numOfAudit
+            Debug.Log("Passed first check"); // To test if the if statment is working properly
+            clock.Pause(); // passes time in the game
+            Audited(); // Calls audit method
+        }
     }
 }

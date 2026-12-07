@@ -14,7 +14,7 @@ public class HideAndShowScreen : MonoBehaviour
     }
     public void hidePanel()
     {
-        loc.alpha = 1f;
+        loc.alpha = 0f; 
         loc.interactable = false;
         loc.enabled = false;
     }

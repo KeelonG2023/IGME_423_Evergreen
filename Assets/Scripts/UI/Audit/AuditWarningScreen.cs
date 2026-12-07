@@ -4,8 +4,9 @@ using UnityEngine.UI;
 
 public class AuditWarningScreen : MonoBehaviour
 {
-    public SimulationClock clock;
-    private bool enable;
+    public SimulationClock clock; // The in-game clock
+    public CanvasGroup loc; // The canvas group that is going to hide or appear
+    private bool enable; // This var stops the if statement in update from it constantly triggering
 
     [Tooltip("The panel that gets shown. Keep this component on an always-active object outside it.")]
     [SerializeField] GameObject root;
@@ -20,6 +21,7 @@ public class AuditWarningScreen : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
         if (closeScreen != null)
         {
             closeScreen.gameObject.SetActive(true);
@@ -48,6 +50,7 @@ public class AuditWarningScreen : MonoBehaviour
         clock.Resume(); // Resumes the clock
     }
 
+    // Setting up the audit warning screen with changing value
     public void warning()
     {
         enable = false;
@@ -56,25 +59,32 @@ public class AuditWarningScreen : MonoBehaviour
 
     public void hidePanel()
     {
-        //root.GetComponent<Renderer>().enabled = false;
+        loc.alpha = 0f; // changes the alpha of the canvas group
+        loc.interactable = false; // Changes interactable of the canavas group
+        loc.enabled = false; // To prevent the if statement conditions from constantly being fufilled
     }
 
     public void showPanel()
     {
-        //root.GetComponent<Renderer>().enabled = true;
+        loc.alpha = 1f; // changes the alpha of the canvas group
+        loc.interactable = true; // Changes interactable of the canavas group
+        loc.enabled = true; // To prevent the if statement conditions from constantly being fufilled
     }
 
 
     // Update is called once per frame
     void Update()
     {
-        if(clock.CurrentYear == 1 || clock.CurrentYear == 6 || clock.CurrentYear == 11)
+        // To reenable the enable var
+        if (clock.CurrentYear == 1 || clock.CurrentYear == 6 || clock.CurrentYear == 11)
         {
             enable = true;
         }
 
-        if(enable == true && (clock.CurrentYear == 2 || clock.CurrentYear == 7 || clock.CurrentYear == 12) )
+        // Once the clock reachs the certain years and enable is set true then audit screen appears
+        if (enable == true && (clock.CurrentYear == 2 || clock.CurrentYear == 7 || clock.CurrentYear == 12) )
         {
+            warning();
             clock.Pause(); // pauses the clock
             showPanel();
         }
