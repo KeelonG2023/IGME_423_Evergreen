@@ -207,8 +207,8 @@ public class GridPlacement : MonoBehaviour
         currentPosition = new Vector3(center.x, currentPosition.y, center.z);
         ghost.transform.SetPositionAndRotation(currentPosition, Quaternion.Euler(0f, quarterTurns * 90f, 0f));
 
-        bool affordable = resources == null || resources.CanAfford(selected.cost);
-        bool free = true;
+        bool affordable = resources == null || resources.CanAfford(WildCardManager.BuildCost(selected));
+        bool free = !WildCardManager.ConstructionBlocked; // Public Pressure wild card.
         foreach (Vector3Int cell in currentCells)
         {
             if (occupiedCells.Contains(cell) || !HasGroundAt(grid.GetCellCenterWorld(cell))) { free = false; break; }
@@ -252,7 +252,9 @@ public class GridPlacement : MonoBehaviour
     void TryPlace()
     {
         if (!hasGroundUnderMouse || !currentCellValid) return;
-        if (resources != null && !resources.TrySpend(selected.cost)) return;
+        if (WildCardManager.ConstructionBlocked) return;
+        if (resources != null && !resources.TrySpend(WildCardManager.BuildCost(selected))) return;
+        WildCardManager.NotifyBuildingPlaced();
 
         GameObject building = Instantiate(selected.prefab, currentPosition, Quaternion.Euler(0f, quarterTurns * 90f, 0f));
         building.name = selected.displayName;
@@ -263,7 +265,7 @@ public class GridPlacement : MonoBehaviour
 
         occupiedCells.UnionWith(currentCells);
 
-        bool canAffordAnother = resources == null || resources.CanAfford(selected.cost);
+        bool canAffordAnother = resources == null || resources.CanAfford(WildCardManager.BuildCost(selected));
         if (!keepPlacingAfterBuild || !canAffordAnother) StopPlacing(true);
     }
 
