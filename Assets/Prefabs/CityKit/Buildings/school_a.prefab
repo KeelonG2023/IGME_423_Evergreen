@@ -114,7 +114,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 2.206, y: 3.05, z: 2.941}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4603008667661907263}
@@ -139,8 +139,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 27.199999, y: 9.504502, z: 20.399996}
-  m_Center: {x: 0, y: 4.752251, z: 0}
+  m_Size: {x: 27.199999, y: 6.3, z: 20.399996}
+  m_Center: {x: 0, y: 3.13, z: 0}
 --- !u!114 &5013786491689445812
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161,4 +161,12 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
+  producing: 1
+  happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
+  installedUpgrades: []
+  TotalYield:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0

@@ -161,4 +161,12 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
+  producing: 1
+  happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
+  installedUpgrades: []
+  TotalYield:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0

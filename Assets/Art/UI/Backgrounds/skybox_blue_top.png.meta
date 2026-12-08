@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      skybox_blue_top_0: 2878114045055357080
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

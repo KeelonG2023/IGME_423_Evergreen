@@ -16,7 +16,7 @@ MonoBehaviour:
   category: 3
   icon: {fileID: 8934166159419189772, guid: 8e8ce1fb5a6411948b4f2c80900a400b, type: 3}
   tileColor: {r: 0.8, g: 0.65, b: 0.5, a: 1}
-  description: 'A small corner cafe. Cheap to build and a nice spot to meet friends.'
+  description: A small corner cafe. Cheap to build and a nice spot to meet friends.
   cost: 200
   yearlyYield:
     money: 20
@@ -26,6 +26,6 @@ MonoBehaviour:
   happinessRating: 4
   lifespanYears: 25
   footprint: {x: 1, y: 1}
-  prefab: {fileID: 2267100692880797098, guid: 65bedfb9e90fec94892ccf546a0b251e, type: 3}
+  prefab: {fileID: 344837838682799077, guid: 4763e9b006b0030449ad450addbc6e4c, type: 3}
   upgrades:
   - {fileID: 11400000, guid: 40795b2dad4e42439e88345075e4d288, type: 2}

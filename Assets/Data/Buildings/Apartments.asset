@@ -26,7 +26,7 @@ MonoBehaviour:
     happiness: 0
   happinessRating: 2
   lifespanYears: 50
-  footprint: {x: 1, y: 1}
+  footprint: {x: 2, y: 1}
   prefab: {fileID: 2490510798858791444, guid: 7423df00b6ed6284ead5f55b27394d7f, type: 3}
   upgrades:
   - {fileID: 11400000, guid: 000c54edb94a4d3ba2ac37176739bdb8, type: 2}

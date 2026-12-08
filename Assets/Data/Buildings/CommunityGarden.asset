@@ -16,7 +16,7 @@ MonoBehaviour:
   category: 2
   icon: {fileID: 8934166159419189772, guid: 8e8ce1fb5a6411948b4f2c80900a400b, type: 3}
   tileColor: {r: 0.45, g: 0.8, b: 0.45, a: 1}
-  description: 'Neighbours share small plots to grow vegetables and flowers.'
+  description: Neighbours share small plots to grow vegetables and flowers.
   cost: 120
   yearlyYield:
     money: -5
@@ -25,7 +25,7 @@ MonoBehaviour:
     happiness: 0
   happinessRating: 4
   lifespanYears: 60
-  footprint: {x: 1, y: 1}
+  footprint: {x: 2, y: 1}
   prefab: {fileID: 842595008378309539, guid: 8308bbb3c662a4a4c8fb71699ec278f7, type: 3}
   upgrades:
   - {fileID: 11400000, guid: 40795b2dad4e42439e88345075e4d288, type: 2}

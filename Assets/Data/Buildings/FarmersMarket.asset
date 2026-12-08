@@ -16,7 +16,8 @@ MonoBehaviour:
   category: 3
   icon: {fileID: 8934166159419189772, guid: 8e8ce1fb5a6411948b4f2c80900a400b, type: 3}
   tileColor: {r: 0.7, g: 0.85, b: 0.4, a: 1}
-  description: 'Local growers sell fresh food that did not have to be trucked across the country.'
+  description: Local growers sell fresh food that did not have to be trucked across
+    the country.
   cost: 250
   yearlyYield:
     money: 30
@@ -26,6 +27,6 @@ MonoBehaviour:
   happinessRating: 4
   lifespanYears: 25
   footprint: {x: 1, y: 1}
-  prefab: {fileID: 703780386263380235, guid: deec487d56e38db45ba2ab584db08bd5, type: 3}
+  prefab: {fileID: 344837838682799077, guid: 0aef6dc5405b5764188585386f9605ee, type: 3}
   upgrades:
   - {fileID: 11400000, guid: 40795b2dad4e42439e88345075e4d288, type: 2}
