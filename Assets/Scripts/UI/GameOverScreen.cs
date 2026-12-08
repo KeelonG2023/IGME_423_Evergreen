@@ -83,19 +83,25 @@ namespace Evergreen.UI
             bool wentBankrupt = (reason & GameOverReason.Bankrupt) != 0;
             bool ecoCollapsed = (reason & GameOverReason.EcoCollapse) != 0;
             bool depopulated = (reason & GameOverReason.Depopulated) != 0;
+            bool failedAudit = (reason & GameOverReason.FailedAudit) != 0;
 
             // Title, e.g. "Money & Eco hit zero!"
             var failedResourceNames = new List<string>();
             if (wentBankrupt) failedResourceNames.Add("Money");
             if (ecoCollapsed) failedResourceNames.Add("Eco");
             if (depopulated) failedResourceNames.Add("Population");
-            if (titleText != null) titleText.text = string.Join(" & ", failedResourceNames) + " hit zero!";
+            if (titleText != null)
+                titleText.text = failedResourceNames.Count > 0
+                    ? string.Join(" & ", failedResourceNames) + " hit zero!"
+                    : "Audit failed!";
 
             // If several failed at once, eco wins, then money, for the subtitle and icon.
             int finalYear = clock != null ? clock.CurrentYear : 0;
             string cause = ecoCollapsed ? "The environment collapsed"
                 : wentBankrupt ? "The city went bankrupt"
-                : "Everyone moved away";
+                : depopulated ? "Everyone moved away"
+                : failedAudit ? "The city ran out of audit chances"
+                : "The city fell";
             if (subtitleText != null) subtitleText.text = $"{cause} in Year {finalYear}.";
 
             if (reasonIcon != null && icons != null)
