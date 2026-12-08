@@ -16,7 +16,8 @@ MonoBehaviour:
   category: 1
   icon: {fileID: 8934166159419189772, guid: 8e8ce1fb5a6411948b4f2c80900a400b, type: 3}
   tileColor: {r: 0.8, g: 0.6, b: 0.5, a: 1}
-  description: 'A bigger block of flats. Lots of residents and rent, but the old design wastes energy.'
+  description: A bigger block of flats. Lots of residents and rent, but the old design
+    wastes energy. Living spaces need adjacency to roads to function.
   cost: 1000
   yearlyYield:
     money: 75

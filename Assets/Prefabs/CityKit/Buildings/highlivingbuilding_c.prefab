@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 2.2625, y: 2.55, z: 1.765}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3827773639869710425}
@@ -53,8 +53,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 26.52, y: 21.350595, z: 17.000002}
-  m_Center: {x: 0, y: 10.675298, z: 0}
+  m_Size: {x: 26.52, y: 14.14, z: 17.000002}
+  m_Center: {x: 0, y: 7.07, z: 0}
 --- !u!114 &366570175369059064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75,7 +75,15 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
+  producing: 1
+  happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
+  installedUpgrades: []
+  TotalYield:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0
 --- !u!1 &6215011923695642998
 GameObject:
   m_ObjectHideFlags: 0

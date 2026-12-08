@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3.6, y: 1.5, z: 3.6}
+  m_LocalScale: {x: 3.675, y: 3.675, z: 3.675}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7840919259267574052}
@@ -68,14 +68,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   definition: {fileID: 0}
-  displayName: road_a_06
+  displayName: Road
   yearlyYield:
     money: 0
     eco: 0
     population: 0
     happiness: 0
   lifespanYears: 0
+  producing: 1
+  happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
+  installedUpgrades: []
+  TotalYield:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0
 --- !u!1 &1587313603424199508
 GameObject:
   m_ObjectHideFlags: 0
@@ -116,7 +124,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1587313603424199508}
-  m_Mesh: {fileID: 876071497245119701, guid: d05b448197f0c214daf49574e76c0abc, type: 3}
+  m_Mesh: {fileID: 580483066152677711, guid: d05b448197f0c214daf49574e76c0abc, type: 3}
 --- !u!23 &4603425692698695958
 MeshRenderer:
   m_ObjectHideFlags: 0
