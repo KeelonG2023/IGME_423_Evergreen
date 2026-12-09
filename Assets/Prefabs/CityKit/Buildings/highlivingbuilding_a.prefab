@@ -27,14 +27,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2490510798858791444}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 3.53, y: 3.37, z: 2.206}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4829642217713029237}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &3705867764459368299
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -78,6 +78,7 @@ MonoBehaviour:
   lifespanYears: 0
   producing: 1
   happinessRating: 3
+  producesHappiness: 1
   spriteToGreyOutOnExpire: {fileID: 0}
   installedUpgrades: []
   YieldMultipliers:

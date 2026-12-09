@@ -83,7 +83,7 @@ namespace Evergreen.UI
             }
 
             // Picking a new building to place clears the current selection.
-            if (GridPlacement.IsPlacing)
+            if (GridPlacement.IsPlacing || GridPlacementNEW.IsPlacing)
             {
                 if (Selected != null) Deselect();
                 return;
