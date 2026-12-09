@@ -68,6 +68,9 @@ namespace Evergreen.UI
         /// <summary>Fires after every audit, before the screen shows (or the game ends). Hook Wild Card draws here.</summary>
         public event Action<AuditResult> AuditCompleted;
 
+        /// <summary>Fires when the player closes the audit card (after the clock resumes). The Wild Card screen draws here.</summary>
+        public event Action<AuditResult> Closed;
+
         public float MinMoney => minMoney;
         public float MinEco => minEco;
         public int ChancesLeft => chancesLeft;
@@ -78,6 +81,7 @@ namespace Evergreen.UI
         int chancesLeft;
         int auditsDone;
         bool isOpen;
+        AuditResult lastResult;
 
         // ---------- Unity lifecycle ----------
 
@@ -164,6 +168,7 @@ namespace Evergreen.UI
 
         void Show(AuditResult result)
         {
+            lastResult = result;
             if (kickerText != null) kickerText.text = $"CITY AUDIT {result.auditNumber} OF {TotalAudits}";
             if (titleText != null) titleText.text = result.Passed ? "Audit passed!" : "Audit failed!";
 
@@ -206,6 +211,7 @@ namespace Evergreen.UI
             isOpen = false;
             root.SetActive(false);
             if (clock != null) clock.Resume();
+            Closed?.Invoke(lastResult);
         }
 
         // ---------- Debug (right-click the component in the Inspector) ----------

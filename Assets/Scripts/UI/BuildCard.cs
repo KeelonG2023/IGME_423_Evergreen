@@ -100,7 +100,7 @@ namespace Evergreen.UI
             {
                 chipTemplate.gameObject.SetActive(false);
                 int chipsShown = 0;
-                TryAddRatingChip(icons, building.happinessRating, ref chipsShown);
+                if (building.producesHappiness) TryAddRatingChip(icons, building.happinessRating, ref chipsShown);
                 TryAddChip(icons.money, yearly.money, "", ref chipsShown);
                 TryAddChip(icons.eco, yearly.eco, "", ref chipsShown);
                 TryAddChip(icons.population, yearly.population, "", ref chipsShown);
@@ -278,8 +278,11 @@ namespace Evergreen.UI
 
         /// <summary>Installed / expired / affordable look for an upgrade card.</summary>
         /// <param name="moneyShort">How much more money is needed. Shown on the Buy button.</param>
-        public void SetUpgradeState(bool installed, bool buildingExpired, bool affordable, float moneyShort)
+        /// <param name="cost">Current price (Wild Card discounts applied). Negative = the upgrade's listed cost.</param>
+        public void SetUpgradeState(bool installed, bool buildingExpired, bool affordable, float moneyShort, float cost = -1f)
         {
+            if (cost < 0f) cost = Upgrade.cost;
+            string price = $"${cost:N0}";
             bool canBuy = !installed && !buildingExpired && affordable;
             bool dimmed = !installed && !canBuy;
 
@@ -292,7 +295,7 @@ namespace Evergreen.UI
                 costPillBackground.color = installed ? ArcadePalette.Lime : (canBuy ? ArcadePalette.Amber : UnaffordableCostPill);
             if (costText != null)
             {
-                costText.text = installed ? "Owned" : $"${Upgrade.cost:N0}";
+                costText.text = installed ? "Owned" : price;
                 costText.color = installed ? PlaceLabelColor : (canBuy ? CostTextColor : UnaffordableText);
             }
             if (lifespanText != null) lifespanText.text = installed ? "Installed" : "Upgrade";
@@ -304,7 +307,7 @@ namespace Evergreen.UI
                 if (installed) placeButtonLabel.text = "Installed";
                 else if (buildingExpired) placeButtonLabel.text = "Building has expired";
                 else if (!affordable) placeButtonLabel.text = $"Need ${Mathf.CeilToInt(moneyShort):N0} more";
-                else placeButtonLabel.text = $"Buy for ${Upgrade.cost:N0}";
+                else placeButtonLabel.text = $"Buy for ${cost:N0}";
                 placeButtonLabel.color = canBuy ? PlaceLabelColor : (installed ? ArcadePalette.TextMuted : UnaffordableText);
             }
         }
@@ -495,6 +498,19 @@ namespace Evergreen.UI
 
         // Kept for older callers: "selected" now just means expanded.
         public void SetAffordable(bool affordable) => SetAffordable(affordable, 0f);
+
+        /// <summary>Shows the current build price (lower than the listed one while a Wild Card discount is active).</summary>
+        public void SetBuildCost(float cost)
+        {
+            if (costText == null || Definition == null) return;
+            costText.text = $"${cost:N0}"; // Legacy Text has no strikethrough, so just the current price.
+        }
+
+        /// <summary>Replaces the place button's label, e.g. while a Wild Card blocks new buildings.</summary>
+        public void SetBlockedLabel(string label)
+        {
+            if (placeButtonLabel != null) placeButtonLabel.text = label;
+        }
         public void SetSelected(bool selected) => SetOpen(selected);
 
         /// <summary>Expands (true) or collapses (false) the card.</summary>

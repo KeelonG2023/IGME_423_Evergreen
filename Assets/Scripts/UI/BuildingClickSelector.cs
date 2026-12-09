@@ -32,6 +32,9 @@ namespace Evergreen.UI
         /// <summary>Raised with the newly selected building, or null when the selection is cleared.</summary>
         public event Action<BuildingYield> SelectionChanged;
 
+        /// <summary>While true, clicks don't select buildings (the Wild Card screen is asking the player to pick one).</summary>
+        public static bool InputBlocked { get; set; }
+
         Material outlineMaterial;
         Material maskMaterial;
         BuildingOutline selectedOutline;
@@ -71,6 +74,13 @@ namespace Evergreen.UI
             // Building was destroyed, or something else closed the tooltip.
             if (!ReferenceEquals(Selected, null) && Selected == null) Deselect();
             else if (Selected != null && tooltip != null && tooltip.Target != Selected) Deselect();
+
+            // A Wild Card is waiting for a target; the Wild Card screen handles the click.
+            if (InputBlocked)
+            {
+                if (Selected != null) Deselect();
+                return;
+            }
 
             // Picking a new building to place clears the current selection.
             if (GridPlacement.IsPlacing)

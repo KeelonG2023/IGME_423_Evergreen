@@ -34,6 +34,9 @@ namespace Evergreen.Systems
         [Tooltip("How much people like it, Vomit (1) to Love (5). Decides how often it spawns happiness pop-ups and how much they give.")]
         public HappinessRating happinessRating = HappinessRating.HappyLittle;
 
+        [Tooltip("Untick for things like roads: they never spawn happiness pop-ups, whatever their rating.")]
+        public bool producesHappiness = true;
+
         [Tooltip("Years before the building expires and stops yielding. 0 = never.")]
         [Min(0)] public int lifespanYears = 30;
 

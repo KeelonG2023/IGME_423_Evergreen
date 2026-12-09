@@ -145,14 +145,17 @@ namespace Evergreen.UI
             float money = resources != null ? resources.Money : float.PositiveInfinity;
             if (moneyText != null && resources != null) moneyText.text = $"${Mathf.FloorToInt(money):N0}";
 
+            bool blocked = WildCardManager.ConstructionBlocked; // Public Pressure wild card.
             foreach (BuildCard card in cards)
             {
-                float cost = card.Definition.cost;
+                float cost = WildCardManager.BuildCost(card.Definition); // Construction Boom wild card.
                 bool affordable = resources == null || resources.CanAfford(cost);
 
                 // CanAfford requires at least $1 left over, so the shortfall is cost - money + 1.
                 float moneyShort = Mathf.Max(0f, cost - money + 1f);
-                card.SetAffordable(affordable, moneyShort);
+                card.SetAffordable(affordable && !blocked, moneyShort);
+                card.SetBuildCost(cost);
+                if (blocked) card.SetBlockedLabel("Buy an upgrade first");
             }
         }
 
@@ -175,7 +178,8 @@ namespace Evergreen.UI
             ClearUiFocus();
             if (Selected == card.Definition) { ClearSelection(); return; }
 
-            if (resources != null && !resources.CanAfford(card.Definition.cost))
+            if (WildCardManager.ConstructionBlocked ||
+                (resources != null && !resources.CanAfford(WildCardManager.BuildCost(card.Definition))))
             {
                 if (!card.IsOpen) ToggleCard(card);
                 return;
@@ -186,7 +190,8 @@ namespace Evergreen.UI
         void PlaceCard(BuildCard card)
         {
             ClearUiFocus();
-            if (resources != null && !resources.CanAfford(card.Definition.cost)) return;
+            if (WildCardManager.ConstructionBlocked) return;
+            if (resources != null && !resources.CanAfford(WildCardManager.BuildCost(card.Definition))) return;
 
             Selected = card.Definition;
             RefreshPicked();

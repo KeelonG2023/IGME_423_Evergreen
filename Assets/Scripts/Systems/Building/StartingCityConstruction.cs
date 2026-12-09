@@ -4,6 +4,12 @@ using UnityEngine;
 public class StartingCityConstruction : MonoBehaviour
 {
     [SerializeField] private GridPlacement gridScript;
+
+    [Header("Closed buildings")]
+    [Tooltip("Starting-city buildings begin closed: no yields and no happiness until the player buys this upgrade on them.")]
+    [SerializeField] private bool startClosed = true;
+    [Tooltip("The upgrade that reopens a starting-city building (Data/Upgrades/ReopenBuilding).")]
+    [SerializeField] private BuildingUpgrade reopenUpgrade;
     [SerializeField] public BuildingDefinition apartments;
     [SerializeField] public BuildingDefinition basketCourt;
     [SerializeField] public BuildingDefinition cafe;
@@ -71,11 +77,19 @@ public class StartingCityConstruction : MonoBehaviour
     ///Quick methods for building placement to make city construction easier
     public void Place(BuildingDefinition building, int x, int y)
     {
-        gridScript.PlaceBuilding(building, new Vector2Int(x, y));
+        Close(gridScript.PlaceBuilding(building, new Vector2Int(x, y)), building);
     }
 
     public void Place(BuildingDefinition building, int x, int y, int rotates)
     {
-        gridScript.PlaceBuilding(building, new Vector2Int(x, y), rotates);
+        Close(gridScript.PlaceBuilding(building, new Vector2Int(x, y), rotates), building);
+    }
+
+    /// <summary>Closes a freshly placed building. Roads are left alone (they produce nothing anyway).</summary>
+    void Close(GameObject placed, BuildingDefinition building)
+    {
+        if (!startClosed || placed == null || building == road) return;
+        BuildingYield yield = placed.GetComponent<BuildingYield>();
+        if (yield != null) yield.MakeDormant(reopenUpgrade);
     }
 }

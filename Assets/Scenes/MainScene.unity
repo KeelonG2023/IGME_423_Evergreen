@@ -898,6 +898,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gridScript: {fileID: 1255409407}
+  startClosed: 1
+  reopenUpgrade: {fileID: 11400000, guid: 7daaeca7db6540a7bc0a0e181f2161ab, type: 2}
   apartments: {fileID: 11400000, guid: f37077bc745c8124db8f66ba16784805, type: 2}
   basketCourt: {fileID: 11400000, guid: d0868bfe697d44c0a20cd285ce29cf22, type: 2}
   cafe: {fileID: 11400000, guid: ea95ffee1e594ce2bd19d2d9828e24c6, type: 2}

@@ -373,11 +373,12 @@ namespace Evergreen.UI
             {
                 BuildingUpgrade upgrade = card.Upgrade;
                 bool installed = Target.HasUpgrade(upgrade);
-                bool affordable = resources == null || resources.CanAfford(upgrade.cost);
+                float cost = WildCardManager.UpgradeCost(upgrade); // Green Subsidy wild card.
+                bool affordable = resources == null || resources.CanAfford(cost);
 
                 // CanAfford requires at least $1 left over, so the shortfall is cost - money + 1.
-                float moneyShort = Mathf.Max(0f, upgrade.cost - money + 1f);
-                card.SetUpgradeState(installed, Target.IsExpired, affordable, moneyShort);
+                float moneyShort = Mathf.Max(0f, cost - money + 1f);
+                card.SetUpgradeState(installed, Target.IsExpired, affordable, moneyShort, cost);
             }
         }
 
@@ -395,7 +396,11 @@ namespace Evergreen.UI
         {
             ClearUiFocus();
             if (Target == null || upgrade == null) return;
-            if (Target.TryInstall(upgrade, resources)) RefreshCards();
+            if (!Target.TryInstall(upgrade, resources)) return;
+
+            // Reopening a closed building swaps its upgrade list, so rebuild the cards.
+            SpawnCards();
+            RefreshCards();
         }
 
         // ---------- Helpers ----------
