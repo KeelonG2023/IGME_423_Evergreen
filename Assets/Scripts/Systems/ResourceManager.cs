@@ -6,8 +6,8 @@ namespace Evergreen.Systems
 {
     /// <summary>
     /// Owns money, eco score, population and happiness. Every clock tick it adds up the yields of
-    /// every registered IYieldSource and applies them. If money, eco or population
-    /// reaches zero, it halts the clock and raises GameOver.
+    /// every registered IYieldSource and applies them. If money or population
+    /// reaches zero, it halts the clock and raises GameOver. Eco can go negative; audits check it.
     /// </summary>
     [DefaultExecutionOrder(-90)] // After the clock, before buildings and UI.
     public class ResourceManager : MonoBehaviour
@@ -38,7 +38,7 @@ namespace Evergreen.Systems
 
         [Header("Starting values")]
         [SerializeField] float startingMoney = 1000f;
-        [SerializeField] float startingEco = 50f;
+        [SerializeField] float startingEco = 0f;
         [SerializeField] float startingPopulation = 100f;
         [Tooltip("Happiness points at the start. Points are earned (pop-ups, buildings) and spent on research.")]
         [SerializeField, Min(0f)] float startingHappiness = 0f;
@@ -189,7 +189,7 @@ namespace Evergreen.Systems
         {
             GameOverReason reason = GameOverReason.None;
             if (Money <= 0f) reason |= GameOverReason.Bankrupt;
-            if (Eco <= 0f) reason |= GameOverReason.EcoCollapse;
+            // Eco is not a fail state: it starts at 0 and the audits check it instead.
             if (Population <= 0f) reason |= GameOverReason.Depopulated;
 
             if (reason == GameOverReason.None)
@@ -209,7 +209,6 @@ namespace Evergreen.Systems
         {
             // Don't show negative numbers on the game-over screen.
             Money = Mathf.Max(0f, Money);
-            Eco = Mathf.Max(0f, Eco);
             Population = Mathf.Max(0f, Population);
 
             IsGameOver = true;

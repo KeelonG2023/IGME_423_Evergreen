@@ -65,7 +65,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   clock: {fileID: 9161285029739790744}
   startingMoney: 1000
-  startingEco: 50
+  startingEco: 0
   startingPopulation: 100
   startingHappiness: 0
 --- !u!114 &6843335688127349131
