@@ -422,7 +422,6 @@ public class GridPlacementNEW : MonoBehaviour
             newYield.ApplyDefinition(tile);
 
             //i had to worry about it 
-            BuildingYield newYield = newInstance.GetComponent<BuildingYield>();
             BuildingYield oldYield = oldObject.GetComponent<BuildingYield>();
             if (newYield != null)
             {
