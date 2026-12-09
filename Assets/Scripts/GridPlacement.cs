@@ -252,21 +252,107 @@ public class GridPlacement : MonoBehaviour
     void TryPlace()
     {
         if (!hasGroundUnderMouse || !currentCellValid) return;
-        if (WildCardManager.ConstructionBlocked) return;
-        if (resources != null && !resources.TrySpend(WildCardManager.BuildCost(selected))) return;
-        WildCardManager.NotifyBuildingPlaced();
 
-        GameObject building = Instantiate(selected.prefab, currentPosition, Quaternion.Euler(0f, quarterTurns * 90f, 0f));
-        building.name = selected.displayName;
+        GameObject placed = PlaceBuildingInCells(
+            selected,
+            currentCells,
+            currentPosition.y,
+            quarterTurns,
+            chargeResources: true,
+            force: false,
+            notifyWildCard: true);
 
-        BuildingYield yield = building.GetComponent<BuildingYield>();
-        if (yield == null) yield = building.AddComponent<BuildingYield>();
-        yield.ApplyDefinition(selected);
-
-        occupiedCells.UnionWith(currentCells);
+        if (placed == null) return;
 
         bool canAffordAnother = resources == null || resources.CanAfford(WildCardManager.BuildCost(selected));
         if (!keepPlacingAfterBuild || !canAffordAnother) StopPlacing(true);
+    }
+
+    /// <summary>
+    /// Manually places a building at the given grid coordinates without mouse input.
+    /// Returns the spawned GameObject, or null if validation or resource checks fail.
+    /// </summary>
+    public GameObject PlaceBuilding(
+        BuildingDefinition definition,
+        Vector2Int gridCoords,
+        int turns = 0,
+        bool chargeResources = false,
+        bool force = false,
+        bool notifyWildCard = false)
+    {
+        if (definition == null || definition.prefab == null || grid == null)
+            return null;
+
+        turns = ((turns % 4) + 4) % 4;
+        Vector3Int anchorCell = new Vector3Int(gridCoords.x, gridCoords.y, 0);
+        Vector2Int size = Rotated(definition.footprint, turns);
+        List<Vector3Int> cells = BlockCells(anchorCell, size);
+
+        Vector3 first = grid.GetCellCenterWorld(cells[0]);
+        Vector3 last = grid.GetCellCenterWorld(cells[cells.Count - 1]);
+        Vector3 center = (first + last) * 0.5f;
+        float groundY = GetGroundHeight(center);
+
+        return PlaceBuildingInCells(definition, cells, groundY, turns, chargeResources, force, notifyWildCard);
+    }
+
+    GameObject PlaceBuildingInCells(
+        BuildingDefinition definition,
+        List<Vector3Int> cells,
+        float groundY,
+        int turns,
+        bool chargeResources,
+        bool force,
+        bool notifyWildCard)
+    {
+        if (!force)
+        {
+            if (WildCardManager.ConstructionBlocked)
+                return null;
+
+            foreach (Vector3Int cell in cells)
+            {
+                if (occupiedCells.Contains(cell) || !HasGroundAt(grid.GetCellCenterWorld(cell)))
+                    return null;
+            }
+        }
+
+        if (chargeResources && resources != null && !resources.TrySpend(WildCardManager.BuildCost(definition)))
+            return null;
+
+        if (notifyWildCard)
+            WildCardManager.NotifyBuildingPlaced();
+
+        Vector3 first = grid.GetCellCenterWorld(cells[0]);
+        Vector3 last = grid.GetCellCenterWorld(cells[cells.Count - 1]);
+        Vector3 worldPos = new Vector3((first.x + last.x) * 0.5f, groundY, (first.z + last.z) * 0.5f);
+
+        GameObject building = Instantiate(definition.prefab, worldPos, Quaternion.Euler(0f, turns * 90f, 0f));
+        building.name = definition.displayName;
+
+        BuildingYield yield = building.GetComponent<BuildingYield>();
+        if (yield == null) yield = building.AddComponent<BuildingYield>();
+        yield.ApplyDefinition(definition);
+
+        occupiedCells.UnionWith(cells);
+
+        //uncomment to log grid position
+        //Debug.Log(definition.name + ", " + cells[0] + ", Rotations: " + turns);
+
+        return building;
+    }
+
+    float GetGroundHeight(Vector3 point)
+    {
+        var ray = new Ray(new Vector3(point.x, 500f, point.z), Vector3.down);
+        RaycastHit[] hits = Physics.RaycastAll(ray, 1000f, groundLayers, QueryTriggerInteraction.Ignore);
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.collider.GetComponentInParent<BuildingYield>() == null)
+                return hit.point.y;
+        }
+        return point.y;
     }
 
     /// <summary>Frees the cells a building covers, e.g. when it is demolished.</summary>

@@ -27,11 +27,24 @@ namespace Evergreen.Systems
         }
     }
 
+    /// <summary>One lasting Wild Card effect, for the HUD's "active effects" list.</summary>
+    public readonly struct WildCardEffect
+    {
+        public readonly WildCard card;
+        public readonly string text;
+
+        public WildCardEffect(WildCard card, string text)
+        {
+            this.card = card;
+            this.text = text;
+        }
+    }
+
     /// <summary>
     /// Shuffles, draws and resolves Wild Cards, and keeps the lasting effects they leave behind
     /// (temporary yields, next-upgrade discount, next-building discount, "must upgrade next").
     ///
-    /// No UI is hooked up yet. To use it:
+    /// WildCardScreen (on the same object) draws a card when the audit card is closed and shows it. To use it by hand:
     ///   - Put this on any object in the scene (e.g. the Simulation prefab) and assign a deck.
     ///   - Call Draw() after an audit, or tick autoDraw to draw after the listed years.
     ///   - Cards that need a building (storm, flood, accident) wait in Pending until ResolvePending(building)
@@ -53,6 +66,9 @@ namespace Evergreen.Systems
         }
 
         public static WildCardManager Instance { get; private set; }
+
+        /// <summary>The card drawn last, while it's pending or just resolved. Null before the first draw.</summary>
+        public WildCard LastDrawn { get; private set; }
 
         [Header("References (found automatically if left empty)")]
         [SerializeField] SimulationClock clock;
@@ -128,6 +144,37 @@ namespace Evergreen.Systems
 
         int TicksPerYear => clock != null ? clock.TicksPerYear : 12;
         int YearsToTicks(float years) => Mathf.Max(1, Mathf.RoundToInt(years * TicksPerYear));
+
+        /// <summary>Every lasting effect still running, with a short line for each (e.g. "Next building half price").</summary>
+        public List<WildCardEffect> ActiveEffects()
+        {
+            var list = new List<WildCardEffect>();
+            if (NextBuildCostMultiplier < 1f)
+                list.Add(new WildCardEffect(FindCard(WildCardSpecial.BuildCostMultiplier), $"Next building {NextBuildCostMultiplier:P0} of price"));
+            if (NextUpgradeDiscount > 0f)
+                list.Add(new WildCardEffect(FindCard(WildCardSpecial.UpgradeDiscount), $"Next upgrade ${NextUpgradeDiscount:N0} off"));
+            if (MustUpgradeNext)
+                list.Add(new WildCardEffect(FindCard(WildCardSpecial.RequireUpgradeNext), $"Buy an upgrade to build again ({FormatTicks(mustUpgradeTicksLeft)})"));
+            foreach (TemporaryYield t in temporaryYields)
+                list.Add(new WildCardEffect(t.source, $"{Describe(t.yearly)} / yr ({FormatTicks(t.ticksLeft)})"));
+            return list;
+        }
+
+        WildCard FindCard(WildCardSpecial special)
+        {
+            if (LastDrawn != null && LastDrawn.special == special) return LastDrawn;
+            for (int i = discardPile.Count - 1; i >= 0; i--)
+                if (discardPile[i] != null && discardPile[i].special == special) return discardPile[i];
+            return null;
+        }
+
+        string FormatTicks(int ticks)
+        {
+            float years = ticks / (float)Mathf.Max(1, TicksPerYear);
+            if (years >= 1f) return FormatYears(Mathf.Ceil(years * 2f) / 2f) + " left";
+            int months = Mathf.Max(1, Mathf.CeilToInt(years * 12f));
+            return months == 1 ? "1 month left" : $"{months} months left";
+        }
 
         // ---------- Static helpers for other systems (safe with no manager in the scene) ----------
 
@@ -246,6 +293,7 @@ namespace Evergreen.Systems
             drawPile.Clear();
             discardPile.Clear();
             Pending = null;
+            LastDrawn = null;
             if (deck != null)
                 foreach (WildCard card in deck.cards)
                     if (card != null) drawPile.Add(card);
@@ -289,6 +337,7 @@ namespace Evergreen.Systems
 
             WildCard card = drawPile[drawPile.Count - 1];
             drawPile.RemoveAt(drawPile.Count - 1);
+            LastDrawn = card;
             CardDrawn?.Invoke(card);
 
             if (!card.NeedsBuildingTarget)
@@ -480,7 +529,7 @@ namespace Evergreen.Systems
 
         static string Signed(float v) => v >= 0f ? $"+{v:0.#}" : $"{v:0.#}";
 
-        static string Describe(ResourceYield y)
+        public static string Describe(ResourceYield y)
         {
             var parts = new List<string>();
             if (!Mathf.Approximately(y.money, 0f)) parts.Add(y.money >= 0f ? $"+${y.money:N0}" : $"-${-y.money:N0}");

@@ -39,6 +39,9 @@ namespace Evergreen.Systems
 
         [SerializeField] HappinessRating happinessRating = HappinessRating.HappyLittle;
 
+        [Tooltip("Used when no definition is assigned. Untick for roads and other pieces that should never spawn happiness pop-ups.")]
+        [SerializeField] bool producesHappiness = true;
+
         [Tooltip("Optional. This sprite turns grey when the building expires.")]
         [FormerlySerializedAs("tintOnExpire")]
         [SerializeField] SpriteRenderer spriteToGreyOutOnExpire;
@@ -57,6 +60,10 @@ namespace Evergreen.Systems
 
         static readonly List<BuildingUpgrade> NoUpgrades = new List<BuildingUpgrade>();
 
+        // Closed buildings (the starting city) produce nothing until this upgrade is bought.
+        BuildingUpgrade activationUpgrade;
+        readonly List<BuildingUpgrade> activationOnly = new List<BuildingUpgrade>(1);
+
         SimulationClock clock;
 
         // Ticks left during which this building produces nothing (Wild Card: Flooding).
@@ -65,7 +72,7 @@ namespace Evergreen.Systems
         // ---------- Read-only info (definition wins over the fallback fields) ----------
 
         public BuildingDefinition Definition => definition;
-        public string DisplayName => definition != null ? definition.displayName : displayName;
+        public string DisplayName => (definition != null ? definition.displayName : displayName) + (IsDormant ? " (Closed)" : "");
         public Sprite Icon => definition != null ? definition.icon : null;
         public int LifespanYears => definition != null ? definition.lifespanYears : lifespanYears;
 
@@ -83,6 +90,36 @@ namespace Evergreen.Systems
 
         /// <summary>How many ticks this building has existed for.</summary>
         public int AgeTicks { get; private set; }
+
+        /// <summary>
+        /// True while the building is closed (the starting city): no yields, no happiness pop-ups, and
+        /// the only upgrade it offers is the one that reopens it.
+        /// </summary>
+        public bool IsDormant { get; private set; }
+
+        /// <summary>The upgrade that reopens this building, or null if it isn't closed.</summary>
+        public BuildingUpgrade ActivationUpgrade => IsDormant ? activationUpgrade : null;
+
+        /// <summary>False for roads, closed buildings, expired or non-producing ones: they never spawn happiness pop-ups.</summary>
+        public bool ProducesHappiness
+        {
+            get
+            {
+                if (IsDormant || IsExpired || !producing) return false;
+                return definition != null ? definition.producesHappiness : producesHappiness;
+            }
+        }
+
+        /// <summary>Closes the building until the given upgrade is bought. Used by the starting city.</summary>
+        public void MakeDormant(BuildingUpgrade reopenUpgrade)
+        {
+            if (reopenUpgrade == null) return;
+            activationUpgrade = reopenUpgrade;
+            activationOnly.Clear();
+            activationOnly.Add(reopenUpgrade);
+            IsDormant = true;
+            UpgradesChanged?.Invoke(this);
+        }
 
         /// <summary>True once the lifespan has run out. Expired buildings yield nothing.</summary>
         public bool IsExpired { get; private set; }
@@ -116,7 +153,7 @@ namespace Evergreen.Systems
         {
             get
             {
-                if (IsExpired || IsSuppressed) return ResourceYield.Zero;
+                if (IsExpired || IsSuppressed || IsDormant) return ResourceYield.Zero;
                 return producing? (BaseYearlyYield + UpgradeBonus) * YieldMultipliers : ResourceYield.Zero;
             }
             // Setting a custom yield detaches the definition so the custom value is actually used.
@@ -152,14 +189,16 @@ namespace Evergreen.Systems
             definition = newDefinition;
             AgeTicks = 0;
             IsExpired = false;
+            IsDormant = false;
             installedUpgrades.Clear();
         }
 
         // ---------- Upgrades ----------
 
-        /// <summary>Upgrades this building type can buy (from its definition), in display order.</summary>
+        /// <summary>Upgrades this building type can buy (from its definition), in display order. While closed, only the reopen upgrade.</summary>
         public IReadOnlyList<BuildingUpgrade> AvailableUpgrades =>
-            definition != null && definition.upgrades != null ? definition.upgrades : NoUpgrades;
+            IsDormant ? activationOnly
+            : definition != null && definition.upgrades != null ? definition.upgrades : NoUpgrades;
 
         public IReadOnlyList<BuildingUpgrade> InstalledUpgrades => installedUpgrades;
 
@@ -179,6 +218,15 @@ namespace Evergreen.Systems
         {
             if (!CanInstall(upgrade)) return false;
             if (resources != null && !resources.TrySpend(WildCardManager.UpgradeCost(upgrade))) return false;
+
+            if (IsDormant && upgrade == activationUpgrade)
+            {
+                // Reopening isn't kept as an installed upgrade, so storms can't "un-reopen" a building.
+                IsDormant = false;
+                WildCardManager.NotifyUpgradeInstalled();
+                UpgradesChanged?.Invoke(this);
+                return true;
+            }
 
             installedUpgrades.Add(upgrade);
             WildCardManager.NotifyUpgradeInstalled();

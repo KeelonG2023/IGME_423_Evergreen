@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.425, y: 1.5436046, z: 3.675}
+  m_LocalScale: {x: 4.3, y: 1.5, z: 3.51}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5301491719015351035}
@@ -53,7 +53,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.78, y: 0.076588735, z: 8.16}
+  m_Size: {x: 6.8, y: 0.076588735, z: 8.16}
   m_Center: {x: 0, y: 0.038294367, z: 0}
 --- !u!114 &184899739589634048
 MonoBehaviour:
@@ -67,7 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3bc21cc1a01a144eaab97a149986089, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  definition: {fileID: 11400000, guid: 0ebff9fd8451de34c99661926fac3085, type: 2}
+  definition: {fileID: 0}
   displayName: road_a_05
   yearlyYield:
     money: 0
@@ -75,20 +75,8 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
-  producing: 1
-  happinessRating: 3
+  producesHappiness: 0
   spriteToGreyOutOnExpire: {fileID: 0}
-  installedUpgrades: []
-  YieldMultipliers:
-    money: 1
-    eco: 1
-    population: 1
-    happiness: 1
-  TotalYield:
-    money: 0
-    eco: 0
-    population: 0
-    happiness: 0
 --- !u!1 &7391950654734680108
 GameObject:
   m_ObjectHideFlags: 0

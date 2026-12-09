@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 9161285029739790744}
   - component: {fileID: 7004107063133388824}
   - component: {fileID: 6843335688127349131}
+  - component: {fileID: 4417302958261839517}
   m_Layer: 0
   m_Name: Simulation
   m_TagString: Untagged
@@ -80,3 +81,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   clock: {fileID: 9161285029739790744}
+--- !u!114 &4417302958261839517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8006154608840934245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdef8cedf186415f96c310b9c70e0302, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clock: {fileID: 9161285029739790744}
+  resources: {fileID: 7004107063133388824}
+  deck: {fileID: 11400000, guid: 7565713e8c9f48b2b982122142b32a9b, type: 2}
+  shuffleSeed: 0
+  autoDraw: 0
+  drawAfterYears:
+  - 4
+  - 9
+  - 14
+  targetMode: 0

@@ -195,6 +195,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7004107063133388824, guid: 2029e9b5a0d44a84989123619ebe4c35, type: 3}
+      propertyPath: startingMoney
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 8006154608840934245, guid: 2029e9b5a0d44a84989123619ebe4c35, type: 3}
       propertyPath: m_Name
       value: Simulation
@@ -791,6 +795,82 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Asset: {fileID: 1424409967}
   m_ActionId: c95b2375-e6d9-4b88-9c4c-c5e76515df4b
+--- !u!1 &1105498647
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1105498649}
+  - component: {fileID: 1105498648}
+  m_Layer: 0
+  m_Name: CityStartup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1105498648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105498647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 084ef565f63290543b153d965eca7cca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gridScript: {fileID: 1255409407}
+  startClosed: 1
+  reopenUpgrade: {fileID: 11400000, guid: 7daaeca7db6540a7bc0a0e181f2161ab, type: 2}
+  apartments: {fileID: 11400000, guid: f37077bc745c8124db8f66ba16784805, type: 2}
+  basketCourt: {fileID: 11400000, guid: d0868bfe697d44c0a20cd285ce29cf22, type: 2}
+  cafe: {fileID: 11400000, guid: ea95ffee1e594ce2bd19d2d9828e24c6, type: 2}
+  cityHall: {fileID: 11400000, guid: 0a2c7b8b32e54fdebf38ec43a874e040, type: 2}
+  coalPlant: {fileID: 11400000, guid: 0aa99605a6b057347b32091db9b88ba2, type: 2}
+  communityGarden: {fileID: 11400000, guid: 7abe590420b347aa803668a09d5a14d5, type: 2}
+  ecoTower: {fileID: 11400000, guid: 6ce31c265c0746539ab87a3314564754, type: 2}
+  farmersMarket: {fileID: 11400000, guid: dfa6e551fe37409a987b41e38968bad6, type: 2}
+  gasStation: {fileID: 11400000, guid: 8d4da9d3009042529ca14b66db35bab2, type: 2}
+  greenApartments: {fileID: 11400000, guid: 5de88ffb850d7f54087807b0eda67b46, type: 2}
+  greenOffice: {fileID: 11400000, guid: bf895c81ee2c41f2954380b2434b8d66, type: 2}
+  hospital: {fileID: 11400000, guid: 732ed06c611d86e4992ea7748aff3ab4, type: 2}
+  hotel: {fileID: 11400000, guid: c8120dd6be80472282c648ab5a6d017b, type: 2}
+  house: {fileID: 11400000, guid: 80b320dccd053334cb3e0bd431f4ee8c, type: 2}
+  midRiseApartments: {fileID: 11400000, guid: 8e0b57e5cab048558d7c6e2d32de9bdd, type: 2}
+  officeTower: {fileID: 11400000, guid: 33f86eff72c565846941aafc43a45f74, type: 2}
+  park: {fileID: 11400000, guid: 9a9cf8ff38f9894479af2c1b7cb3c0fc, type: 2}
+  pocketPark: {fileID: 11400000, guid: 3cf601c66193a23499175791d1b3a21a, type: 2}
+  policeStation: {fileID: 11400000, guid: 575024cadfb04333a140d9b9ba40856e, type: 2}
+  recyclingCenter: {fileID: 11400000, guid: 8c0c54fdef5a4f81b9bae80e17123956, type: 2}
+  road: {fileID: 11400000, guid: 0ebff9fd8451de34c99661926fac3085, type: 2}
+  school: {fileID: 11400000, guid: 74cdd1b87005a474da5d34f2b020ca2d, type: 2}
+  solarFarm: {fileID: 11400000, guid: 9c89be420f7270849a434eb2c2258806, type: 2}
+  stadium: {fileID: 11400000, guid: 808051c0b2864ccb988548b26a0def64, type: 2}
+  supermarket: {fileID: 11400000, guid: 9b8a106ddd98491e8b326ebd267abcb6, type: 2}
+  townhouses: {fileID: 11400000, guid: 02016ccbddca4494b74eb646e15afb7c, type: 2}
+  trees: {fileID: 11400000, guid: 886a2ad8a2c92ef4ca1aa4206eed9795, type: 2}
+  urbanFarm: {fileID: 11400000, guid: e77fc0a8e7a8438a9aff80dac9ea7844, type: 2}
+  windTurbine: {fileID: 11400000, guid: 70439361b2b7930489b478dddd48252f, type: 2}
+--- !u!4 &1105498649
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105498647}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4.836561, y: -69.31095, z: 280.65466}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1133068717
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -992,6 +1072,22 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1862515698}
   m_SourcePrefab: {fileID: 100100000, guid: e9fddc7a6a6a9db4dbef191346e4d7fe, type: 3}
+--- !u!114 &1255409407 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5054659100534133949, guid: e9fddc7a6a6a9db4dbef191346e4d7fe, type: 3}
+  m_PrefabInstance: {fileID: 1255409406}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecaaac2f2c596994999fa7957a47e724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!156049354 &1346238795 stripped
+Grid:
+  m_CorrespondingSourceObject: {fileID: 6146033036583200907, guid: e9fddc7a6a6a9db4dbef191346e4d7fe, type: 3}
+  m_PrefabInstance: {fileID: 1255409406}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1351551607
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12569,3 +12665,4 @@ SceneRoots:
   - {fileID: 1253307974}
   - {fileID: 1506431022948079360}
   - {fileID: 1133068717}
+  - {fileID: 1105498649}

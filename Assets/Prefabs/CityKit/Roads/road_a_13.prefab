@@ -113,8 +113,8 @@ Transform:
   m_GameObject: {fileID: 7566523520184289568}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5, y: 0, z: 5}
-  m_LocalScale: {x: 3.675, y: 3.675, z: 3.675}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 3.6}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8103368432335687926}
@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3bc21cc1a01a144eaab97a149986089, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  definition: {fileID: 11400000, guid: 0ebff9fd8451de34c99661926fac3085, type: 2}
+  definition: {fileID: 0}
   displayName: road_a_13
   yearlyYield:
     money: 0
@@ -161,17 +161,5 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
-  producing: 1
-  happinessRating: 3
+  producesHappiness: 0
   spriteToGreyOutOnExpire: {fileID: 0}
-  installedUpgrades: []
-  YieldMultipliers:
-    money: 1
-    eco: 1
-    population: 1
-    happiness: 1
-  TotalYield:
-    money: 0
-    eco: 0
-    population: 0
-    happiness: 0

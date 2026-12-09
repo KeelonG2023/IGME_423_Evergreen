@@ -161,4 +161,5 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
+  producesHappiness: 0
   spriteToGreyOutOnExpire: {fileID: 0}
