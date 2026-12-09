@@ -165,6 +165,7 @@ namespace Evergreen.Systems
         {
             for (int index = registeredSources.Count - 1; index >= 0; index--)
             {
+                if (!(registeredSources[index] is BuildingYield)) continue;
                 BuildingYield source = (BuildingYield)registeredSources[index];
 
                 // A destroyed Unity object isn't C# null, so it needs the "== null" check on UnityEngine.Object.

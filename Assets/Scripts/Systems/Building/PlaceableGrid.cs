@@ -32,7 +32,7 @@ public class PlaceableGrid : MonoBehaviour
 
     //Fires when the grid is updated (AKA when a new object is placed(or broken?)).
     public static event Action<PlaceableGrid> GridUpdate;
-    private void Start()
+    private void Awake()
     {
         grid = new GridCell[width, height];
 

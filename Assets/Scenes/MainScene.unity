@@ -824,7 +824,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 084ef565f63290543b153d965eca7cca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gridScript: {fileID: 1255409407}
+  gridScript: {fileID: 1862515698}
   startClosed: 1
   reopenUpgrade: {fileID: 11400000, guid: 7daaeca7db6540a7bc0a0e181f2161ab, type: 2}
   apartments: {fileID: 11400000, guid: f37077bc745c8124db8f66ba16784805, type: 2}
@@ -1072,22 +1072,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1862515698}
   m_SourcePrefab: {fileID: 100100000, guid: e9fddc7a6a6a9db4dbef191346e4d7fe, type: 3}
---- !u!114 &1255409407 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5054659100534133949, guid: e9fddc7a6a6a9db4dbef191346e4d7fe, type: 3}
-  m_PrefabInstance: {fileID: 1255409406}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ecaaac2f2c596994999fa7957a47e724, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!156049354 &1346238795 stripped
-Grid:
-  m_CorrespondingSourceObject: {fileID: 6146033036583200907, guid: e9fddc7a6a6a9db4dbef191346e4d7fe, type: 3}
-  m_PrefabInstance: {fileID: 1255409406}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1351551607
 MonoBehaviour:
   m_ObjectHideFlags: 0
