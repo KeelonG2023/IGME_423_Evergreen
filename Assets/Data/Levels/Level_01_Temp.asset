@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Level_01_Temp
   m_EditorClassIdentifier: 
   levelId: level_01
-  displayName: Temp City
+  displayName: Starting City
   difficulty: Easy
-  description: Something Temp
+  description: Help this city to prosper
   sceneName: MainScene
   unlockedByDefault: 1
