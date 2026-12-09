@@ -96,6 +96,7 @@ public class PlaceableGrid : MonoBehaviour
         foreach (Vector2Int axis in axesToCheck)
         {
             GridCell cell = GetCell(x + axis.x, y + axis.y);
+            if (cell == null) continue;
             if (cell.gameobject != null)
             {
                 BuildingYield data = cell.gameobject.GetComponent<BuildingYield>();

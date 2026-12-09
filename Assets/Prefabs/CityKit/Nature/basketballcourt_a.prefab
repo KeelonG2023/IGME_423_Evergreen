@@ -78,8 +78,14 @@ MonoBehaviour:
   lifespanYears: 0
   producing: 1
   happinessRating: 3
+  producesHappiness: 1
   spriteToGreyOutOnExpire: {fileID: 0}
   installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
   TotalYield:
     money: 0
     eco: 0
@@ -114,7 +120,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 20, y: -0.22, z: 20}
+  m_LocalScale: {x: 20, y: 0.22, z: 20}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4244124173944538768}

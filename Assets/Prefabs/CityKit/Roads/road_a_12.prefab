@@ -114,7 +114,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3.5, y: 3.5, z: 3.5}
+  m_LocalScale: {x: 3.6755998, y: 3.6755998, z: 3.6755998}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5409773772731070663}
@@ -161,5 +161,18 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
+  producing: 1
+  happinessRating: 3
   producesHappiness: 0
   spriteToGreyOutOnExpire: {fileID: 0}
+  installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
+  TotalYield:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0

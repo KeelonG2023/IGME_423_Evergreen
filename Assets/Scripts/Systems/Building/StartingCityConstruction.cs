@@ -42,6 +42,8 @@ public class StartingCityConstruction : MonoBehaviour
 
     void Start()
     {
+        if (gridScript == null) gridScript = FindFirstObjectByType<GridPlacementNEW>();
+
         Place(apartments, 8, 9);
         Place(apartments, 6, 9);
         Place(apartments, 4, 9);
@@ -68,7 +70,6 @@ public class StartingCityConstruction : MonoBehaviour
 
         for (int i = 2; i < 8; i++)
         {
-            print($"4, {i}");
             Place(road, 1, i);
             Place(road, 7, i);
         }
