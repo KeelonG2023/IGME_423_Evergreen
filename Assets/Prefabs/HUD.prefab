@@ -23987,10 +23987,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Status Panel
       objectReference: {fileID: 0}
-    - target: {fileID: 2728752023341697940, guid: c69ffb982c5eb9a47b3855721adf1fe3, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2822158555469854726, guid: c69ffb982c5eb9a47b3855721adf1fe3, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
