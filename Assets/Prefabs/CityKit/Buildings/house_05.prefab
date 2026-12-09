@@ -166,6 +166,11 @@ MonoBehaviour:
   happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
   installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
   TotalYield:
     money: 0
     eco: 0

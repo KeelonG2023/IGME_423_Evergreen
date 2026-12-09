@@ -9765,6 +9765,7 @@ GameObject:
   - component: {fileID: 7349008470782202223}
   - component: {fileID: 8546082195959765355}
   - component: {fileID: 7342141779860416246}
+  - component: {fileID: 999693950131223899}
   m_Layer: 0
   m_Name: factorybuilding_a
   m_TagString: Untagged
@@ -9833,8 +9834,34 @@ MonoBehaviour:
   happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
   installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
   TotalYield:
     money: 0
     eco: 0
     population: 0
     happiness: 0
+--- !u!114 &999693950131223899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8984222566944970685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f6e3924abfe064bbe2fdc13fff916d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  affectedObjects:
+  - Apartments
+  - Eco Tower
+  - Green Apartments
+  - House
+  - Mid-Rise Apartments
+  - Townhouses
+  radius: 3
+  cutBy: 0.25

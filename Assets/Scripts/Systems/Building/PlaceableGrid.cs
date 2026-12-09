@@ -13,6 +13,10 @@ public class PlaceableGrid : MonoBehaviour
 {
     [SerializeField] private int width;
     [SerializeField] private int height;
+
+    public int Width => width;
+    public int Height => height;
+
     private GridCell[,] grid;
 
     [SerializeField] private bool DrawGrid;

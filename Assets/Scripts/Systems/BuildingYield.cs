@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -116,7 +117,7 @@ namespace Evergreen.Systems
             get
             {
                 if (IsExpired || IsSuppressed) return ResourceYield.Zero;
-                return producing? BaseYearlyYield + UpgradeBonus : ResourceYield.Zero;
+                return producing? (BaseYearlyYield + UpgradeBonus) * YieldMultipliers : ResourceYield.Zero;
             }
             // Setting a custom yield detaches the definition so the custom value is actually used.
             set
@@ -125,6 +126,9 @@ namespace Evergreen.Systems
                 yearlyYield = value;
             }
         }
+
+        /// <summary>Multiplicative bonuses that this building might recieve (e.g building yield cut in half from CutPerformanceInRadius).</summary>
+        public ResourceYield YieldMultipliers = new ResourceYield(1, 1, 1, 1);
 
         /// <summary>The total amount of resources this building has produced in its lifetime.</summary>
         public ResourceYield TotalYield;

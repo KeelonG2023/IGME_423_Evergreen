@@ -23,6 +23,7 @@ public class StatusMenu : MonoBehaviour
 
     [Header("Misc.")]
     [SerializeField] BuildingClickSelector selector;
+    [SerializeField] GameObject alertWindow;
     [SerializeField] GameObject alertObjectReference;
     List<StatusAlert> statusAlerts = new List<StatusAlert>();
 
@@ -66,18 +67,28 @@ public class StatusMenu : MonoBehaviour
         selected = building;
         if (statusMenu != null)
         {
+            ClearAlerts();
             UpdateStatusMenu(building);
 
-            foreach (AlertInfo alert in building.statusAlerts)
+            if(building.statusAlerts.Count > 0)
             {
-                GameObject newObject = Instantiate(alertObjectReference, alertObjectReference.transform.parent);
+                if (alertWindow != null) alertWindow.SetActive(true);
+                foreach (AlertInfo alert in building.statusAlerts)
+                {
+                    GameObject newObject = Instantiate(alertObjectReference, alertObjectReference.transform.parent);
 
-                StatusAlert statusAlert = newObject.GetComponent<StatusAlert>();
+                    StatusAlert statusAlert = newObject.GetComponent<StatusAlert>();
 
-                statusAlert.text.text = alert.text;
-                statusAlert.title.text = alert.title;
-                newObject.SetActive(true);
+                    statusAlert.text.text = alert.text;
+                    statusAlert.title.text = alert.title;
+                    newObject.SetActive(true);
+                }
             }
+            else
+            {
+                if (alertWindow != null) alertWindow.SetActive(false);
+            }
+            
         }
 
 
@@ -108,17 +119,11 @@ public class StatusMenu : MonoBehaviour
         {
             statusMenu.SetActive(false);
 
-            Transform parent = alertObjectReference.transform.parent;
-
-            foreach (Transform child in parent)
-            {
-                if (child.gameObject != null && child.gameObject != alertObjectReference)
-                {
-                    Destroy(child.gameObject);
-                }
-            }
+            ClearAlerts();
         }
     }
+
+
 
 
     //------------HELPER FUNCTIONS-----------
@@ -128,6 +133,19 @@ public class StatusMenu : MonoBehaviour
         if (textBox != null)
         {
             textBox.text = text;
+        }
+    }
+
+    void ClearAlerts()
+    {
+        Transform parent = alertObjectReference.transform.parent;
+
+        foreach (Transform child in parent)
+        {
+            if (child.gameObject != null && child.gameObject != alertObjectReference)
+            {
+                Destroy(child.gameObject);
+            }
         }
     }
 }

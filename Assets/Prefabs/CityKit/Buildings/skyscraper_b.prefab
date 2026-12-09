@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 3953112564390742313}
   - component: {fileID: 6966661042421151771}
   - component: {fileID: 8408064103597802492}
+  - component: {fileID: 4891373305304032623}
   m_Layer: 0
   m_Name: skyscraper_b
   m_TagString: Untagged
@@ -165,8 +166,28 @@ MonoBehaviour:
   happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
   installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
   TotalYield:
     money: 0
     eco: 0
     population: 0
     happiness: 0
+--- !u!114 &4891373305304032623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4373613890962091927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f6e3924abfe064bbe2fdc13fff916d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requiredObject: Coal Plant
+  radius: 2
+  cutBy: 0.25

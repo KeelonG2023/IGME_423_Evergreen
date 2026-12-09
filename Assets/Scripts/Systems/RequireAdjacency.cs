@@ -28,6 +28,10 @@ public class RequireAdjacency : MonoBehaviour
        if (PlaceableGrid.Instance != null ) CheckForAdjacency(PlaceableGrid.Instance);
     }
 
+    private void OnDestroy()
+    {
+        PlaceableGrid.GridUpdate -= CheckForAdjacency;
+    }
 
     /// <summary>
     /// Stops production of a building if it isn't next to the object it needs.

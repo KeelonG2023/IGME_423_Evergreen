@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3bc21cc1a01a144eaab97a149986089, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  definition: {fileID: 0}
+  definition: {fileID: 11400000, guid: 0ebff9fd8451de34c99661926fac3085, type: 2}
   displayName: road_a_12
   yearlyYield:
     money: 0
@@ -165,6 +165,11 @@ MonoBehaviour:
   happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
   installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
   TotalYield:
     money: 0
     eco: 0

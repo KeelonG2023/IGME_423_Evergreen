@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 8215009120194425960}
   - component: {fileID: 8137635304101205608}
   - component: {fileID: 5964000666836743686}
+  - component: {fileID: 7861118352201672178}
   m_Layer: 0
   m_Name: highlivingbuilding_d
   m_TagString: Untagged
@@ -165,8 +166,28 @@ MonoBehaviour:
   happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
   installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
   TotalYield:
     money: 0
     eco: 0
     population: 0
     happiness: 0
+--- !u!114 &7861118352201672178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2853201490611962687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f6e3924abfe064bbe2fdc13fff916d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requiredObject: Coal Plant
+  radius: 2
+  cutBy: 0.25

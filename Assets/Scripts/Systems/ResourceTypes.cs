@@ -51,6 +51,13 @@ namespace Evergreen.Systems
                 yield.population * scale,
                 yield.happiness * scale);
 
+        public static ResourceYield operator *(ResourceYield left, ResourceYield right) =>
+            new ResourceYield(
+                left.money * right.money,
+                left.eco * right.eco,
+                left.population * right.population,
+                left.happiness * right.happiness);
+
         public override string ToString() =>
             $"Money {money:0.##}, Eco {eco:0.##}, Pop {population:0.##}, Happy {happiness:0.##}";
     }

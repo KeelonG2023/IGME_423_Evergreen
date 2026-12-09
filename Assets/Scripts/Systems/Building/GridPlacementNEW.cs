@@ -416,6 +416,14 @@ public class GridPlacementNEW : MonoBehaviour
             GameObject newInstance = Instantiate(newObject, oldObject.transform.position, newOrientation);
             newInstance.name = oldObject.name;
             //im sure there needs to be some data transfer between building yields but roads do nothing atm so im not gonna worry about it tonight
+            //i had to worry about it 
+            BuildingYield newYield = newInstance.GetComponent<BuildingYield>();
+            BuildingYield oldYield = oldObject.GetComponent<BuildingYield>();
+            if (newYield != null)
+            {
+                newYield.TotalYield = oldYield.TotalYield;
+                newYield.YieldMultipliers = oldYield.YieldMultipliers;
+            }
             Destroy(oldObject);
             cell.gameobject = newInstance;
         }

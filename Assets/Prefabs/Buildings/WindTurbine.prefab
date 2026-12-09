@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 972359604854737042}
   - component: {fileID: 7325687470173854899}
   - component: {fileID: 1884372711308223473}
+  - component: {fileID: 5130790445393875444}
   m_Layer: 0
   m_Name: WindTurbine
   m_TagString: Untagged
@@ -78,7 +79,41 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
+  producing: 1
+  happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
+  installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
+  TotalYield:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0
+--- !u!114 &5130790445393875444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 344837838682799077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15f6e3924abfe064bbe2fdc13fff916d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  affectedObjects:
+  - Apartments
+  - Eco Tower
+  - Green Apartments
+  - House
+  - Mid-Rise Apartments
+  - Townhouses
+  radius: 3
+  cutBy: 0.12
 --- !u!1 &385969409544809159
 GameObject:
   m_ObjectHideFlags: 0
