@@ -28,7 +28,7 @@ namespace Evergreen.UI
         [SerializeField] Button closeButton;
 
         [Header("Bar scale (value that fills a bar)")]
-        [SerializeField] float moneyFullAt = 10000f;
+        [SerializeField] float moneyFullAt = 400f;
         [SerializeField] float ecoFullAt = 100f;
 
         bool isOpen;
@@ -66,7 +66,7 @@ namespace Evergreen.UI
             if (kickerText != null) kickerText.text = $"HEADS UP - AUDIT {number} OF {total}";
             if (titleText != null) titleText.text = yearsAway == 1 ? "Audit next year!" : $"Audit in {yearsAway} years!";
             if (subtitleText != null)
-                subtitleText.text = $"Inspectors arrive in Year {auditYear}. Have at least ${minMoney:N0} and {minEco:N0} Eco.";
+                subtitleText.text = $"Inspectors arrive in Year {auditYear}. Earn at least ${minMoney:N0}/yr and have {minEco:N0} Eco.";
 
             if (chancesText != null && audits != null)
             {
@@ -76,10 +76,11 @@ namespace Evergreen.UI
                     : $"{left} chances left";
             }
 
-            bool moneyShort = resources.Money < minMoney;
+            float income = AuditScreen.Income(resources);
+            bool moneyShort = income < minMoney;
             bool ecoShort = resources.Eco < minEco;
             if (moneyRow != null)
-                moneyRow.Set($"${Mathf.FloorToInt(resources.Money):N0} / ${minMoney:N0}", resources.Money / moneyFullAt, moneyShort);
+                moneyRow.Set($"${Mathf.FloorToInt(income):N0} / ${minMoney:N0} per yr", income / moneyFullAt, moneyShort);
             if (ecoRow != null)
                 ecoRow.Set($"{Mathf.FloorToInt(resources.Eco):N0} / {minEco:N0}", resources.Eco / ecoFullAt, ecoShort);
 

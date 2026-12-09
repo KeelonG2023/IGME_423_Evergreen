@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 7004107063133388824}
   - component: {fileID: 6843335688127349131}
   - component: {fileID: 4417302958261839517}
+  - component: {fileID: 5832917462083915527}
+  - component: {fileID: 3391846207155938611}
   m_Layer: 0
   m_Name: Simulation
   m_TagString: Untagged
@@ -103,3 +105,94 @@ MonoBehaviour:
   - 9
   - 14
   targetMode: 0
+--- !u!114 &5832917462083915527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8006154608840934245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 130713a43c1641f7ad41fc17963fab98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  resources: {fileID: 7004107063133388824}
+  colorByEco:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -20
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0
+      value: 0.12
+      inSlope: 0.01
+      outSlope: 0.01
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 15
+      value: 0.35
+      inSlope: 0.01767
+      outSlope: 0.01767
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 30
+      value: 0.65
+      inSlope: 0.01657
+      outSlope: 0.01657
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 50
+      value: 0.93
+      inSlope: 0.01
+      outSlope: 0.01
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 65
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  noColorSaturation: -100
+  fullColorSaturation: 15
+  fadeSpeed: 0.5
+  volumePriority: 100
+--- !u!114 &3391846207155938611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8006154608840934245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ad8d46ca494fb58c1b410c749c396a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuScene: MainMenu
+  holdSeconds: 1.5

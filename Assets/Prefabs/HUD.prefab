@@ -811,7 +811,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Money
+  m_Text: Income
 --- !u!114 &1317571114308492874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13977,7 +13977,7 @@ MonoBehaviour:
   moneyRow: {fileID: 1142448583213897940}
   ecoRow: {fileID: 3034127915530425368}
   closeButton: {fileID: 4236046426273377865}
-  moneyFullAt: 10000
+  moneyFullAt: 400
   ecoFullAt: 100
 --- !u!1 &4965811016409876979
 GameObject:
@@ -20920,7 +20920,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Money
+  m_Text: Income
 --- !u!114 &7028422473061595856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22077,15 +22077,15 @@ MonoBehaviour:
   auditYears: 050000000a0000000f000000
   warningYearsBefore: 3
   moneyTargets:
-  - 400
-  - 600
-  - 1000
+  - 100
+  - 150
+  - 250
   ecoTargets:
   - 15
   - 30
   - 50
   chances: 2
-  moneyFullAt: 10000
+  moneyFullAt: 400
   ecoFullAt: 100
 --- !u!1 &8871204743960975735
 GameObject:

@@ -56,15 +56,15 @@ namespace Evergreen.UI
         [SerializeField, Min(1)] int warningYearsBefore = 3;
 
         [Header("Rules")]
-        [Tooltip("Money needed to pass each audit, in order (audit 1, 2, 3...). If there are more audits than entries, the last one repeats.")]
-        [SerializeField] List<float> moneyTargets = new List<float> { 400f, 600f, 1000f };
+        [Tooltip("Income (money earned per year from buildings) needed to pass each audit, in order (audit 1, 2, 3...). If there are more audits than entries, the last one repeats.")]
+        [SerializeField] List<float> moneyTargets = new List<float> { 100f, 150f, 250f };
         [Tooltip("Eco score needed to pass each audit, in order. If there are more audits than entries, the last one repeats.")]
         [SerializeField] List<float> ecoTargets = new List<float> { 15f, 30f, 50f };
         [Tooltip("How many failed audits the city gets. Losing the last one ends the game.")]
         [SerializeField, Min(1)] int chances = 2;
 
         [Header("Bar scale (value that fills a bar)")]
-        [SerializeField] float moneyFullAt = 10000f;
+        [SerializeField] float moneyFullAt = 400f;
         [SerializeField] float ecoFullAt = 100f;
 
         /// <summary>Fires after every audit, before the screen shows (or the game ends). Hook Wild Card draws here.</summary>
@@ -73,12 +73,15 @@ namespace Evergreen.UI
         /// <summary>Fires when the player closes the audit card (after the clock resumes). The Wild Card screen draws here.</summary>
         public event Action<AuditResult> Closed;
 
-        /// <summary>Money needed for the next audit.</summary>
+        /// <summary>Income per year needed for the next audit.</summary>
         public float MinMoney => MoneyTargetFor(auditsDone);
         /// <summary>Eco needed for the next audit.</summary>
         public float MinEco => EcoTargetFor(auditsDone);
 
-        /// <summary>Money needed for an audit (0 = first).</summary>
+        /// <summary>The city's money income per year (what the audit checks instead of cash on hand).</summary>
+        public static float Income(ResourceManager resources) => resources != null ? resources.GetYearlyNet().money : 0f;
+
+        /// <summary>Income per year needed for an audit (0 = first).</summary>
         public float MoneyTargetFor(int auditIndex) => TargetAt(moneyTargets, auditIndex);
         /// <summary>Eco needed for an audit (0 = first).</summary>
         public float EcoTargetFor(int auditIndex) => TargetAt(ecoTargets, auditIndex);
@@ -165,9 +168,9 @@ namespace Evergreen.UI
                 ecoTarget = minEco,
                 year = year,
                 auditNumber = auditsDone,
-                money = resources.Money,
+                money = Income(resources),
                 eco = resources.Eco,
-                moneyPassed = resources.Money >= minMoney,
+                moneyPassed = Income(resources) >= minMoney,
                 ecoPassed = resources.Eco >= minEco,
             };
 
@@ -202,7 +205,7 @@ namespace Evergreen.UI
                 else
                 {
                     var misses = new List<string>();
-                    if (!result.moneyPassed) misses.Add($"Money (needs ${result.moneyTarget:N0})");
+                    if (!result.moneyPassed) misses.Add($"Income (needs ${result.moneyTarget:N0}/yr)");
                     if (!result.ecoPassed) misses.Add($"Eco (needs {result.ecoTarget:N0})");
                     subtitleText.text = "Below target: " + string.Join(" & ", misses) + ".";
                 }
@@ -217,7 +220,7 @@ namespace Evergreen.UI
             }
 
             if (moneyRow != null)
-                moneyRow.Set($"${Mathf.FloorToInt(result.money):N0} / ${result.moneyTarget:N0}", result.money / moneyFullAt, !result.moneyPassed);
+                moneyRow.Set($"${Mathf.FloorToInt(result.money):N0} / ${result.moneyTarget:N0} per yr", result.money / moneyFullAt, !result.moneyPassed);
             if (ecoRow != null)
                 ecoRow.Set($"{Mathf.FloorToInt(result.eco):N0} / {result.ecoTarget:N0}", result.eco / ecoFullAt, !result.ecoPassed);
 

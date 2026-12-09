@@ -57,7 +57,7 @@ namespace Evergreen.UI
             {
                 SetText(headerText, "ALL AUDITS PASSED", ArcadePalette.Lime);
                 SetText(countdownText, "", Color.white);
-                SetRow(moneyText, moneyFill, resources.Money, 0f, true);
+                SetRow(moneyText, moneyFill, AuditScreen.Income(resources), 0f, true);
                 SetRow(ecoText, ecoFill, resources.Eco, 0f, false);
                 return;
             }
@@ -69,7 +69,7 @@ namespace Evergreen.UI
             Color whenColor = yearsAway <= 1 ? ArcadePalette.Coral : yearsAway <= 2 ? ArcadePalette.Amber : ArcadePalette.Lime;
             SetText(countdownText, when, whenColor);
 
-            SetRow(moneyText, moneyFill, resources.Money, audits.MinMoney, true);
+            SetRow(moneyText, moneyFill, AuditScreen.Income(resources), audits.MinMoney, true);
             SetRow(ecoText, ecoFill, resources.Eco, audits.MinEco, false);
         }
 
@@ -79,8 +79,8 @@ namespace Evergreen.UI
             string v = Mathf.FloorToInt(value).ToString("N0");
             string t = target.ToString("N0");
             string line = target <= 0f
-                ? (isMoney ? $"${v}" : v)
-                : (isMoney ? $"${v} / ${t}" : $"{v} / {t}");
+                ? (isMoney ? $"${v}/yr" : v)
+                : (isMoney ? $"${v} / ${t}/yr" : $"{v} / {t}");
             SetText(text, line, met ? Color.white : ArcadePalette.Coral);
 
             if (fill != null)

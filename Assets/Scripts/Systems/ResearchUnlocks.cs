@@ -21,6 +21,8 @@ namespace Evergreen.Systems
 
         public static bool IsUnlocked(BuildingUpgrade upgrade) => upgrade != null && unlocked.Contains(upgrade);
 
+        public static void Clear() => unlocked.Clear();
+
         public static void Unlock(BuildingUpgrade upgrade)
         {
             if (upgrade != null) unlocked.Add(upgrade);
