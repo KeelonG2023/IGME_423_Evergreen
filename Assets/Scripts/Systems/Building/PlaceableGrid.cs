@@ -13,6 +13,10 @@ public class PlaceableGrid : MonoBehaviour
 {
     [SerializeField] private int width;
     [SerializeField] private int height;
+
+    public int Width => width;
+    public int Height => height;
+
     private GridCell[,] grid;
 
     [SerializeField] private bool DrawGrid;
@@ -28,7 +32,7 @@ public class PlaceableGrid : MonoBehaviour
 
     //Fires when the grid is updated (AKA when a new object is placed(or broken?)).
     public static event Action<PlaceableGrid> GridUpdate;
-    private void Start()
+    private void Awake()
     {
         grid = new GridCell[width, height];
 
@@ -92,6 +96,7 @@ public class PlaceableGrid : MonoBehaviour
         foreach (Vector2Int axis in axesToCheck)
         {
             GridCell cell = GetCell(x + axis.x, y + axis.y);
+            if (cell == null) continue;
             if (cell.gameobject != null)
             {
                 BuildingYield data = cell.gameobject.GetComponent<BuildingYield>();

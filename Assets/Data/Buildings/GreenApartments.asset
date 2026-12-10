@@ -17,7 +17,8 @@ MonoBehaviour:
   icon: {fileID: 8934166159419189772, guid: 8e8ce1fb5a6411948b4f2c80900a400b, type: 3}
   tileColor: {r: 0.45, g: 0.8, b: 0.4, a: 1}
   description: Apartments with a rooftop garden and better insulation. Costs more,
-    but lower bills and happier tenants.
+    but lower bills and happier tenants. Living spaces need adjacency to roads to
+    function.
   cost: 1300
   yearlyYield:
     money: 80

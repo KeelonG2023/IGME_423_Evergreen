@@ -69,6 +69,8 @@ namespace Evergreen.Systems
         public GameSpeed Speed { get; private set; }
         public bool IsPaused => Speed == GameSpeed.Paused;
 
+        public static int AnimationSpeed { get { return (int)Instance.Speed; } }
+
         /// <summary>True after game over. A halted clock can't be resumed.</summary>
         public bool IsHalted { get; private set; }
         public string HaltReason { get; private set; }

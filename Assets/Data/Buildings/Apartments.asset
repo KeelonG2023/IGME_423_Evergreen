@@ -16,7 +16,8 @@ MonoBehaviour:
   category: 1
   icon: {fileID: 8934166159419189772, guid: 8e8ce1fb5a6411948b4f2c80900a400b, type: 3}
   tileColor: {r: 0.9490196, g: 0.56078434, b: 0.36078432, a: 1}
-  description: Dense housing that fits lots of people on a small lot.
+  description: Dense housing that fits lots of people on a small lot. Living spaces
+    need adjacency to roads to function.
   cost: 800
   yearlyYield:
     money: 60
@@ -25,7 +26,7 @@ MonoBehaviour:
     happiness: 0
   happinessRating: 2
   lifespanYears: 50
-  footprint: {x: 1, y: 1}
+  footprint: {x: 2, y: 1}
   prefab: {fileID: 2490510798858791444, guid: 7423df00b6ed6284ead5f55b27394d7f, type: 3}
   upgrades:
   - {fileID: 11400000, guid: 000c54edb94a4d3ba2ac37176739bdb8, type: 2}

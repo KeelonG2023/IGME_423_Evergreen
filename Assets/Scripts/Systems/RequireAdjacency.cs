@@ -10,8 +10,11 @@ public class RequireAdjacency : MonoBehaviour
     public string requiredObject;
 
     BuildingYield building;
+
+    AlertInfo alert;
     private void Start()
     {
+        alert = new AlertInfo("Adjacency requirements not met!", $"This building needs to be next to at least one {requiredObject} in order to produce resources.");
         building = GetComponent<BuildingYield>();
 
         if (building == null || requiredObject == string.Empty )
@@ -25,6 +28,10 @@ public class RequireAdjacency : MonoBehaviour
        if (PlaceableGrid.Instance != null ) CheckForAdjacency(PlaceableGrid.Instance);
     }
 
+    private void OnDestroy()
+    {
+        PlaceableGrid.GridUpdate -= CheckForAdjacency;
+    }
 
     /// <summary>
     /// Stops production of a building if it isn't next to the object it needs.
@@ -37,9 +44,11 @@ public class RequireAdjacency : MonoBehaviour
             if(cell.gameobject.name == requiredObject)
             {
                 building.producing = true;
+                if(building.statusAlerts.Contains(alert)) building.statusAlerts.Remove(alert);
                 return;
             }
         }
         building.producing = false;
+        if (!building.statusAlerts.Contains(alert))  building.statusAlerts.Add(alert);
    }
 }

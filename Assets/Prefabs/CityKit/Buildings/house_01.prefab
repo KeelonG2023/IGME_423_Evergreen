@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 28749458163415922}
   - component: {fileID: 5104412891389637825}
   - component: {fileID: 5438278032142834744}
+  - component: {fileID: 309282563585756309}
   m_Layer: 0
   m_Name: house_01
   m_TagString: Untagged
@@ -28,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 2.94, y: 3.5294, z: 3.5294}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3512684273584704335}
@@ -75,7 +76,33 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
+  producing: 1
+  happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
+  installedUpgrades: []
+  YieldMultipliers:
+    money: 1
+    eco: 1
+    population: 1
+    happiness: 1
+  TotalYield:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0
+--- !u!114 &309282563585756309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3870076005249895959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c185cf314a86a34ab075d21d1cbd901, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  requiredObject: Road
 --- !u!1 &7289269389594009019
 GameObject:
   m_ObjectHideFlags: 0

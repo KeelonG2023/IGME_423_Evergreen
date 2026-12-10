@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 4.412, y: 4.6, z: 4.0075}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 87835607059323578}
@@ -53,8 +53,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 20.400003, y: 33.794235, z: 37.429638}
-  m_Center: {x: 0, y: 16.897118, z: 0}
+  m_Size: {x: 20.400003, y: 7.59, z: 37.429638}
+  m_Center: {x: 0, y: 3.8, z: 0}
 --- !u!114 &5256816010849259119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67,7 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3bc21cc1a01a144eaab97a149986089, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  definition: {fileID: 0}
+  definition: {fileID: 11400000, guid: 33f86eff72c565846941aafc43a45f74, type: 2}
   displayName: skyscraper_a
   yearlyYield:
     money: 0
@@ -75,7 +75,15 @@ MonoBehaviour:
     population: 0
     happiness: 0
   lifespanYears: 0
+  producing: 1
+  happinessRating: 3
   spriteToGreyOutOnExpire: {fileID: 0}
+  installedUpgrades: []
+  TotalYield:
+    money: 0
+    eco: 0
+    population: 0
+    happiness: 0
 --- !u!1 &6136303971493399312
 GameObject:
   m_ObjectHideFlags: 0

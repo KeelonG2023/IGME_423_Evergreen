@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: 8934166159419189772, guid: 8e8ce1fb5a6411948b4f2c80900a400b, type: 3}
   tileColor: {r: 0.95, g: 0.75, b: 0.5, a: 1}
   description: A single family home. Cheap and cosy, but it takes a lot of land per
-    person.
+    person. Living spaces need adjacency to roads to function.
   cost: 400
   yearlyYield:
     money: 25
@@ -26,7 +26,7 @@ MonoBehaviour:
     happiness: 0
   happinessRating: 3
   lifespanYears: 40
-  footprint: {x: 1, y: 1}
+  footprint: {x: 1, y: 2}
   prefab: {fileID: 3870076005249895959, guid: 5a43576e62ad92045b9171c0e5915808, type: 3}
   upgrades:
   - {fileID: 11400000, guid: 000c54edb94a4d3ba2ac37176739bdb8, type: 2}

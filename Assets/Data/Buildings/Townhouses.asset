@@ -16,7 +16,8 @@ MonoBehaviour:
   category: 1
   icon: {fileID: 8934166159419189772, guid: 8e8ce1fb5a6411948b4f2c80900a400b, type: 3}
   tileColor: {r: 0.93, g: 0.7, b: 0.55, a: 1}
-  description: 'Row homes share walls, so they fit more families on a lot and lose less heat than detached houses.'
+  description: Row homes share walls, so they fit more families on a lot and lose
+    less heat than detached houses. Living spaces need adjacency to roads to function.
   cost: 600
   yearlyYield:
     money: 40

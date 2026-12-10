@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class StartingCityConstruction : MonoBehaviour
 {
-    [SerializeField] private GridPlacement gridScript;
+    [SerializeField] private GridPlacementNEW gridScript;
 
     [Header("Closed buildings")]
     [Tooltip("Starting-city buildings begin closed: no yields and no happiness until the player buys this upgrade on them.")]
@@ -42,35 +42,36 @@ public class StartingCityConstruction : MonoBehaviour
 
     void Start()
     {
-        Place(apartments, 4, 13);
-        Place(apartments, 3, 13);
-        Place(apartments, 2, 13);
+        if (gridScript == null) gridScript = FindFirstObjectByType<GridPlacementNEW>();
 
-        Place(basketCourt, 3, 11, 1);
-        Place(basketCourt, 4, 11, 1);
-        Place(basketCourt, 3, 10, 1);
-        Place(basketCourt, 4, 10, 1);
+        Place(apartments, 8, 9);
+        Place(apartments, 6, 9);
+        Place(apartments, 4, 9);
 
-        Place(house, 1, 9);
-        Place(house, 1, 10);
-        Place(house, 1, 11);
+        Place(basketCourt, 8, 6, 1);
+        Place(basketCourt, 9, 6, 1);
+        Place(basketCourt, 8, 7, 1);
+        Place(basketCourt, 9, 7, 1);
 
-        Place(park, 3, 8, 1);
-        Place(park, 4, 8, 1);
+        Place(house, 6, 6);
+        Place(house, 6, 4);
+        Place(house, 6, 2);
 
-        Place(cityHall, -5, 10, 1);
-        Place(school, -3, 9, 3);
-        Place(policeStation, -5, 9, 2);
-        Place(supermarket, -2, 13, 3);
-        Place(hotel, 1, 13, 3);
-        Place(hospital, -4, 13, 2);
+        Place(park, 8, 3, 1);
 
-        for (int i = -4; i < 5; i++) Place(road, i, 12, 1);
+        Place(cityHall, 0, 5, 1);
+        Place(school, 2, 4, 3);
+        Place(policeStation, 0, 4, 2);
+        Place(supermarket, 2, 9, 3);
+        Place(hotel, 4, 7, 1);
+        Place(hospital, 0, 7, 1);
 
-        for (int i = 8; i < 12; i++)
+        for (int i = 1; i < 10; i++) Place(road, i, 8);
+
+        for (int i = 2; i < 8; i++)
         {
-            Place(road, -4, i);
-            Place(road, 2, i);
+            Place(road, 1, i);
+            Place(road, 7, i);
         }
     }
 

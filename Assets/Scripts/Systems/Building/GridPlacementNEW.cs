@@ -1,11 +1,9 @@
 using System.Collections.Generic;
 using Evergreen.Systems;
 using Evergreen.UI;
-//using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using static UnityEngine.Tilemaps.Tilemap;
 
 /// <summary>
 /// Places buildings picked in the build menu onto the 3D grid.
@@ -17,7 +15,7 @@ using static UnityEngine.Tilemaps.Tilemap;
 public class GridPlacementNEW : MonoBehaviour
 {
 
-    [SerializeField] public static float cellSize = 30f;
+    public static float cellSize = 30f;
     /// <summary>True while a ghost is following the mouse. Other click handlers (tooltips) should stay quiet.</summary>
     public static bool IsPlacing { get; private set; }
 
@@ -421,6 +419,13 @@ public class GridPlacementNEW : MonoBehaviour
             if (newYield == null) newYield = newInstance.AddComponent<BuildingYield>();
             newYield.ApplyDefinition(tile);
 
+            //i had to worry about it 
+            BuildingYield oldYield = oldObject.GetComponent<BuildingYield>();
+            if (newYield != null)
+            {
+                newYield.TotalYield = oldYield.TotalYield;
+                newYield.YieldMultipliers = oldYield.YieldMultipliers;
+            }
             Destroy(oldObject);
             cell.gameobject = newInstance;
         }
